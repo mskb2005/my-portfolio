@@ -4,47 +4,19 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#111;color:#fff;font-family:Arial}
-#loader{position:fixed;inset:0;background:#111;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:99;animation:hide 0s 2.5s forwards}
-@keyframes hide{to{opacity:0;visibility:hidden}}
-#ms{font-size:100px;font-weight:900}
-#name{font-size:28px;font-weight:900;opacity:0;transition:.8s}
-#loader.go #ms{font-size:24px;color:#999}
-#loader.go #name{opacity:1}
 .nav{position:fixed;top:0;left:0;right:0;padding:16px;display:flex;justify-content:space-between;z-index:10}
-.nav button{background:#fff;border:none;padding:10px 18px;border-radius:999px;font-weight:800}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:linear-gradient(#222,#111)}
-.hero h1{font-size:64px;line-height:.9;text-transform:uppercase}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:#222 url('IMG-20261120-WA0055.jpg') center/cover no-repeat}
+.hero h1{font-size:64px;line-height:.9;text-transform:uppercase;text-shadow:0 2px 20px #000}
 .hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px #fff}
 .box{padding:70px 20px;border-top:1px solid #333}
 .box h2{font-size:36px;margin-bottom:10px}
 .box p{color:#aaa;line-height:1.6}
 .item{padding:18px 0;border-bottom:1px solid #333;font-size:20px}
-input{width:100%;padding:13px;border-radius:999px;border:1px solid #555;background:transparent;color:#fff;margin-top:12px}
 </style></head>
 <body>
-<div id="loader"><div id="ms">MS</div><div id="name">MUHAMMAD SHAKEEB</div><p style="color:#999;margin-top:10px">LOADING...</p></div>
-<div class="nav"><b>MS - Muhammad Shakeeb</b><button onclick="document.getElementById('menu').style.display='flex'">Menu +</button></div>
-<div id="menu" style="display:none;position:fixed;inset:0;background:#111;z-index:50;flex-direction:column;padding:20px"><button onclick="document.getElementById('menu').style.display='none'" style="align-self:flex-end;padding:12px 20px;border-radius:999px;border:none">Close X</button><a href="#work" onclick="document.getElementById('menu').style.display='none'" style="color:#fff;font-size:36px;text-decoration:none;margin-top:30px">Work</a><a href="#globe" onclick="document.getElementById('menu').style.display='none'" style="color:#fff;font-size:36px;text-decoration:none">Globe</a><a href="#about" onclick="document.getElementById('menu').style.display='none'" style="color:#fff;font-size:36px;text-decoration:none">About</a><a href="#contact" onclick="document.getElementById('menu').style.display='none'" style="color:#fff;font-size:36px;text-decoration:none">Contact</a></div>
-
-<div class="hero"><p>Computer Science - Open to Internships<br>Valaichenai, Sri Lanka</p><h1>Muhammad<span>Shakeeb</span></h1><p style="margin-top:14px;color:#aaa">SCROLL DOWN - DRAG UP ↓↓↓</p></div>
-
-<div class="box" id="work" style="background:#ff3b30"><h2>TEST - IF YOU SEE RED, SCROLL WORKS</h2><p>If you see this red box, your site is scrolling. The old file was too big and got cut.</p></div>
-
-<div class="box" id="work2"><h2>01 - Work</h2><div class="item">3D World Globe - 197 countries</div><div class="item">Portfolio AI - Offline AI</div><div class="item">C & Python Practice</div></div>
-
-<div class="box" id="globe"><h2>Globe</h2><p id="gc">Sri Lanka - Colombo</p><input placeholder="Search - Japan, France..." oninput="filterGlobe(this.value)"><div id="gl"></div></div>
-
-<div class="box" id="about"><h2>02 - About</h2><p>I'm Muhammad Shakeeb - CS at OUSL, Diploma IT & AI. From Valaichenai. I build practical software.</p></div>
-
-<div class="box" id="ai"><h2>Portfolio AI</h2><p>Ask about me.</p><input id="aiIn" placeholder="Type globe / skills..." onkeydown="if(event.key==='Enter')sendAI()"><p id="aiOut" style="color:#fff;margin-top:12px"></p></div>
-
-<div class="box" id="contact" style="text-align:center"><h2>Let's Work Together</h2><p>Email - WhatsApp - LinkedIn - GitHub<br><br>© 2026 Muhammad Shakeeb</p></div>
-
-<script>
-setTimeout(function(){document.getElementById('loader').classList.add('go')},700);
-setTimeout(function(){document.getElementById('loader').style.display='none'},2600);
-var C=[["Sri Lanka","Colombo"],["India","New Delhi"],["Japan","Tokyo"],["France","Paris"],["UK","London"],["USA","Washington"],["Canada","Ottawa"]];
-function render(f){f=f||"";document.getElementById('gl').innerHTML=C.filter(function(x){return x[0].toLowerCase().indexOf(f.toLowerCase())>-1}).map(function(x){return '<div class="item" onclick="document.getElementById(\'gc\').textContent=\''+x[0]+' - '+x[1]+'\'">'+x[0]+' - '+x[1]+'</div>'}).join('')}
-function filterGlobe(v){render(v)} render('');
-function sendAI(){var v=document.getElementById('aiIn').value.toLowerCase();var a="Try: globe, skills, education";if(v.indexOf('globe')>-1)a="My Globe: 197 countries & capitals.";if(v.indexOf('skill')>-1)a="HTML/CSS/JS 88%, Python 78%, C 74%.";if(v.indexOf('educat')>-1||v.indexOf('ousl')>-1)a="CS at OUSL + Diploma IT & AI.";document.getElementById('aiOut').textContent=a;document.getElementById('aiIn').value=''}
-</script></body></html>
+<div class="nav"><b>MS - Muhammad Shakeeb</b><b>Menu +</b></div>
+<div class="hero"><p>Computer Science - Open to Internships<br>Valaichenai, Sri Lanka</p><h1>Muhammad<span>Shakeeb</span></h1><p style="margin-top:14px">SCROLL DOWN - DRAG UP ↓</p></div>
+<div class="box"><h2>01 - Work</h2><div class="item">3D World Globe - 197 countries</div><div class="item">Portfolio AI - Offline AI</div><div class="item">C & Python Practice</div></div>
+<div class="box"><h2>02 - About</h2><p>I'm Muhammad Shakeeb - CS at OUSL, Diploma IT & AI. From Valaichenai. I build practical software.</p></div>
+<div class="box" style="text-align:center"><h2>Let's Work Together</h2><p>Email - WhatsApp - LinkedIn - GitHub<br><br>© 2026 Muhammad Shakeeb</p></div>
+</body></html>
