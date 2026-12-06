@@ -5,1189 +5,1209 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Muhammad Shakeeb | Portfolio</title>
 <style>
-:root{
-  --bg-top:#0b1120;
-  --bg-bottom:#17193b;
-  --accent:#38bdf8;
-  --accent-soft:rgba(56,189,248,.16);
-  --highlight:#facc15;
-  --ok:#4ade80;
-  --surface:rgba(15,23,42,.86);
-  --surface-2:rgba(30,41,59,.75);
-  --border:rgba(148,163,184,.22);
-  --text:#f8fafc;
-  --muted:#cbd5e1;
-  --dim:#94a3b8;
-  --smooth:cubic-bezier(0.22, 1, 0.36, 1);
-}
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;min-height:100dvh;overflow-x:hidden;color:var(--text);background:radial-gradient(circle at 18% 15%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 85% 80%,rgba(250,204,21,.08),transparent 45%),linear-gradient(155deg,var(--bg-top),var(--bg-bottom))}
-
-.wallpaper{position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;z-index:0}
-
-.topbar{position:sticky;top:0;z-index:40;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(2,6,23,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09);font-size:13px}
-.brand{font-weight:800;color:var(--accent);display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:none;border:none;font-size:13.5px;padding:4px 6px;border-radius:10px;transition:background .18s ease}
-.brand:hover{background:var(--accent-soft)}
-.clock{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:var(--muted);font-weight:700;font-size:12px}
-
-.view{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:18px 14px 48px;animation:fadeView .22s var(--smooth)}
-@keyframes fadeView{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-
-.profile-card{display:flex;align-items:flex-start;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;margin-bottom:16px;backdrop-filter:blur(12px)}
-.profile-card img{width:68px;height:68px;border-radius:16px;object-fit:cover;border:2px solid var(--accent);cursor:pointer;flex-shrink:0}
-.profile-meta{min-width:0;flex:1}
-.profile-card h1{font-size:20px;line-height:1.15;color:#fff}
-.profile-role{font-size:13px;color:var(--highlight);font-weight:700;margin-top:4px;min-height:18px}
-.profile-goal{font-size:12.5px;color:#e2e8f0;margin-top:6px;line-height:1.45}
-.loc-tag{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.4}
-
-.section-menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:11px}
-.menu-item{display:flex;align-items:center;gap:11px;text-align:left;padding:12px 13px;border-radius:16px;background:var(--surface);border:1px solid var(--border);color:var(--text);cursor:pointer;transition:transform .16s ease,border-color .18s ease,background .18s ease}
-.menu-item:hover{background:var(--surface-2);border-color:rgba(56,189,248,.48)}
-.menu-item:active{transform:scale(.97)}
-.glyph{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex-shrink:0;background:var(--accent-soft);border:1px solid rgba(56,189,248,.28)}
-.menu-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.menu-txt strong{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.menu-txt small{font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-.screen{display:none}
-.screen.active{display:block}
-.screen-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.back-btn{background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;transition:transform .16s ease,background .18s ease,border-color .18s ease}
-.back-btn:hover{border-color:rgba(56,189,248,.45)}
-.back-btn:active{transform:scale(.96)}
-.screen-tag{font-size:12px;color:var(--accent);font-weight:800}
-
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;line-height:1.65;font-size:14.5px;color:#e2e8f0;backdrop-filter:blur(14px)}
-.panel h2{color:var(--highlight);font-size:20px;margin-bottom:10px}
-.panel p + p{margin-top:10px}
-
-.edu-box{border-left:3px solid var(--accent);padding-left:12px;margin:14px 0}
-.edu-box b{color:var(--ok);font-size:15.5px}
-.link-pill{display:inline-block;margin-top:8px;margin-right:8px;padding:7px 13px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:700;background:#090f1d;border:1px solid var(--accent);color:#bae6fd;transition:transform .16s ease,background .18s ease}
-.link-pill:hover{background:var(--accent-soft)}
-.link-pill:active{transform:scale(.96)}
-.link-pill.green{border-color:var(--ok);color:#bbf7d0}
-
-.skill-item{background:rgba(2,6,23,.55);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;margin-top:10px}
-.skill-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:800;color:#fff}
-.skill-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:#bae6fd;border:1px solid rgba(56,189,248,.3)}
-.skill-badge.top{background:rgba(74,222,128,.14);color:#bbf7d0;border:1px solid rgba(74,222,128,.35)}
-.skill-note{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.45}
-
-.p-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px;margin-top:12px}
-.p-box b{color:var(--highlight);font-size:15.5px;display:block;margin-bottom:4px}
-
-.graph-note{font-size:12px;color:var(--dim);margin-bottom:8px}
-.graph-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
-.graph-tab{background:#1e293b;color:var(--muted);border:1px solid var(--border);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;transition:background .18s ease,color .18s ease}
-.graph-tab.active{background:var(--accent);color:#061021;border-color:var(--accent);font-weight:800}
-.graph-panel{background:rgba(2,6,23,.72);border:1px solid rgba(255,255,255,.11);border-radius:16px;padding:14px;margin-top:8px}
-.graph-panel h3{font-size:15px;color:#f8fafc;margin-bottom:4px}
-.graph-panel p.g-sub{font-size:12.5px;color:var(--dim);margin-bottom:14px}
-.bar-chart{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:150px;padding:10px 4px 6px;border-bottom:1px solid rgba(255,255,255,.14)}
-.bar-col{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:6px}
-.bar-val{font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:var(--highlight);font-weight:700}
-.bar-stem{width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--accent),#2563eb)}
-.bar-day{font-size:11px;color:var(--muted);font-weight:700;margin-top:6px;text-align:center}
-
-.stage-list,.mix-list{display:flex;flex-direction:column;gap:11px}
-.stage-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px}
-.stage-top,.mix-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:700;margin-bottom:6px}
-.stage-pill{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(74,222,128,.14);color:#bbf7d0;border:1px solid rgba(74,222,128,.3)}
-.mix-meta span:last-child{color:var(--highlight);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
-.stage-track,.mix-track{height:9px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
-.stage-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ok),var(--accent))}
-.mix-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--highlight))}
-
-.term-box{background:#020617;border:1px solid rgba(74,222,128,.65);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:13px;color:var(--ok);min-height:84px}
-.note-box{margin-top:12px;padding:12px;border-radius:14px;background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.35);color:#fef08a;font-style:italic;text-align:center}
-
-.ai-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.ai-chips button{background:#1e293b;color:#bae6fd;border:1px solid rgba(56,189,248,.4);padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer}
-.chat-box{height:210px;overflow-y:auto;background:#020617;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:7px;margin-top:8px}
-.m{padding:8px 12px;border-radius:12px;font-size:13px;max-width:88%;animation:pop .22s var(--smooth)}
-@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-.m-ai{background:#1e293b;color:#bae6fd;align-self:flex-start}
-.m-me{background:#0284c7;color:#fff;align-self:flex-end}
-.follow-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.follow-row button{background:rgba(74,222,128,.14);color:#bbf7d0;border:1px solid rgba(74,222,128,.4);padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer}
-.send-row{display:flex;gap:7px;margin-top:9px}
-.send-row input{flex:1;padding:10px 14px;border-radius:999px;border:1px solid #475569;background:#020617;color:#fff;outline:none;font-size:13.5px}
-.send-row button{padding:10px 16px;border-radius:999px;border:none;background:var(--highlight);color:#05070f;font-weight:800;cursor:pointer}
-
-.c-list a{display:block;text-align:center;padding:12px;border-radius:14px;margin-top:9px;text-decoration:none;font-weight:800;color:#fff;font-size:13.5px}
-
-@media (max-width:640px){
-  .bar-chart{gap:5px}
-  .bar-val,.bar-day{font-size:10px}
+:root {
+  --bg: #070b14;
+  --bg-soft: #0d1424;
+  --surface: rgba(15, 23, 42, 0.82);
+  --surface-hover: rgba(23, 35, 62, 0.94);
+  --surface-deep: #040811;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-hi: rgba(56, 189, 248, 0.48);
+  --text: #f1f5f9;
+  --sub: #cbd5e1;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --gold: #facc15;
+  --green: #4ade80;
 }
 
-@media (min-width: 900px) {
-  .topbar {
-    height: 54px;
-    padding: 0 24px;
-    font-size: 14.5px;
-  }
-
-  .brand {
-    font-size: 15.5px;
-  }
-
-  .clock {
-    font-size: 13.5px;
-  }
-
-  .view {
-    max-width: 1080px;
-    padding: 32px 28px 60px;
-  }
-
-  .profile-card {
-    padding: 24px;
-    gap: 20px;
-    margin-bottom: 22px;
-  }
-
-  .profile-card img {
-    width: 88px;
-    height: 88px;
-    border-radius: 20px;
-  }
-
-  .profile-card h1 {
-    font-size: 26px;
-  }
-
-  .profile-role {
-    font-size: 15px;
-  }
-
-  .profile-goal {
-    font-size: 14.5px;
-  }
-
-  .loc-tag {
-    font-size: 13px;
-  }
-
-  .section-menu {
-    grid-template-columns: repeat(3, minmax(220px, 1fr));
-    gap: 18px;
-  }
-
-  .menu-item {
-    padding: 18px;
-    gap: 14px;
-  }
-
-  .glyph {
-    width: 48px;
-    height: 48px;
-    font-size: 22px;
-  }
-
-  .menu-txt strong {
-    font-size: 15px;
-  }
-
-  .menu-txt small {
-    font-size: 12.5px;
-  }
-
-  .back-btn {
-    padding: 9px 18px;
-    font-size: 14px;
-  }
-
-  .screen-tag {
-    font-size: 13.5px;
-  }
-
-  .panel {
-    padding: 26px;
-    font-size: 16px;
-  }
-
-  .panel h2 {
-    font-size: 24px;
-  }
-
-  .edu-box b {
-    font-size: 17px;
-  }
-
-  .link-pill {
-    padding: 9px 16px;
-    font-size: 13.5px;
-  }
-
-  .skill-item {
-    padding: 15px 18px;
-  }
-
-  .skill-head {
-    font-size: 15.5px;
-  }
-
-  .skill-badge {
-    font-size: 12px;
-    padding: 4px 11px;
-  }
-
-  .skill-note {
-    font-size: 14px;
-  }
-
-  .p-box {
-    padding: 18px;
-  }
-
-  .p-box b {
-    font-size: 17px;
-  }
-
-  .graph-note {
-    font-size: 13.5px;
-  }
-
-  .graph-tab {
-    padding: 9px 15px;
-    font-size: 13.5px;
-  }
-
-  .graph-panel {
-    padding: 18px;
-  }
-
-  .graph-panel h3 {
-    font-size: 17px;
-  }
-
-  .graph-panel p.g-sub {
-    font-size: 14px;
-  }
-
-  .bar-chart {
-    height: 190px;
-  }
-
-  .bar-val,
-  .bar-day {
-    font-size: 12px;
-  }
-
-  .stage-top,
-  .mix-meta {
-    font-size: 14px;
-  }
-
-  .stage-pill {
-    font-size: 12px;
-  }
-
-  .term-box {
-    font-size: 14.5px;
-    padding: 18px;
-  }
-
-  .note-box {
-    font-size: 14.5px;
-    padding: 15px;
-  }
-
-  .ai-chips button {
-    font-size: 13.5px;
-    padding: 8px 14px;
-  }
-
-  .chat-box {
-    height: 270px;
-    padding: 14px;
-  }
-
-  .m {
-    font-size: 14.5px;
-    padding: 10px 14px;
-  }
-
-  .follow-row button {
-    font-size: 13px;
-    padding: 7px 12px;
-  }
-
-  .send-row input {
-    font-size: 14.5px;
-    padding: 12px 16px;
-  }
-
-  .send-row button {
-    font-size: 14.5px;
-    padding: 12px 20px;
-  }
-
-  .c-list a {
-    font-size: 15px;
-    padding: 14px;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (min-width: 1280px) {
-  .view {
-    max-width: 1180px;
-  }
-}
-
-#space-bg {
-  position: fixed;
-  inset: 0;
+html, body {
   width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-  touch-action: none;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background:
-    radial-gradient(ellipse at 18% 22%, rgba(56, 189, 248, 0.16), transparent 48%),
-    radial-gradient(ellipse at 82% 72%, rgba(99, 102, 241, 0.14), transparent 52%),
-    radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.4), #03060f 85%);
+    radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.14), transparent 38%),
+    radial-gradient(circle at 86% 82%, rgba(250, 204, 21, 0.08), transparent 42%),
+    linear-gradient(160deg, var(--bg), var(--bg-soft));
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
-body > *:not(#space-bg):not(script) {
-  position: relative;
-  z-index: 1;
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px clamp(16px, 3vw, 32px);
+  background: rgba(7, 11, 20, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+}
+
+.clock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: clamp(0.78rem, 0.95vw, 0.9rem);
+  color: var(--sub);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 40px) clamp(16px, 3vw, 28px) 64px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: clamp(20px, 3vw, 32px);
+  margin-bottom: clamp(20px, 2.8vw, 28px);
+}
+
+.hero-main {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.avatar {
+  width: clamp(68px, 7.5vw, 96px);
+  height: clamp(68px, 7.5vw, 96px);
+  border-radius: 20px;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+  background: #1e293b;
+  flex-shrink: 0;
+}
+
+.hero-info h1 {
+  font-size: clamp(1.4rem, 2.5vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.hero-sub {
+  margin-top: 6px;
+  font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.hero-copy {
+  margin-top: 10px;
+  font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+  color: var(--sub);
+  max-width: 68ch;
+}
+.hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+
+.meta-pill {
+  font-size: clamp(0.8rem, 0.95vw, 0.9rem);
+  color: var(--sub);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(12px, 1.6vw, 18px);
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(15px, 2vw, 22px);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+  background: var(--surface-hover);
+  border-color: var(--border-hi);
+}
+
+.tile.featured {
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.tile-icon {
+  width: clamp(44px, 4vw, 54px);
+  height: clamp(44px, 4vw, 54px);
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.2rem, 1.5vw, 1.45rem);
+  background: var(--accent-soft);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  flex-shrink: 0;
+}
+
+.tile-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.tile-text strong {
+  display: block;
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  font-weight: 700;
+  color: #fff;
+}
+
+.tile-text small {
+  display: block;
+  margin-top: 3px;
+  font-size: clamp(0.84rem, 0.98vw, 0.95rem);
+  color: var(--muted);
+}
+
+.tile-arrow {
+  color: var(--muted);
+  font-size: 1rem;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.tile:hover .tile-arrow {
+  transform: translateX(3px);
+  color: var(--accent);
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.screen-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.back-btn {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: clamp(0.85rem, 1vw, 0.95rem);
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.back-btn:hover {
+  border-color: var(--border-hi);
+  background: var(--surface-hover);
+}
+
+.screen-label {
+  font-size: clamp(0.82rem, 0.95vw, 0.92rem);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: clamp(20px, 3vw, 32px);
+  font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+  color: var(--sub);
+}
+
+.panel h2 {
+  color: var(--gold);
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  margin-bottom: 12px;
+}
+
+.panel p + p {
+  margin-top: 12px;
+}
+.quote-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(250, 204, 21, 0.08);
+  border: 1px solid rgba(250, 204, 21, 0.25);
+  color: #fef08a;
+  font-style: italic;
+}
+
+.edu-item {
+  border-left: 3px solid var(--accent);
+  padding: 4px 0 4px 16px;
+  margin: 18px 0;
+}
+
+.edu-item strong {
+  display: block;
+  color: var(--green);
+  font-size: clamp(1rem, 1.25vw, 1.18rem);
+}
+
+.pill-link {
+  display: inline-block;
+  margin-top: 10px;
+  margin-right: 8px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: clamp(0.82rem, 0.95vw, 0.9rem);
+  font-weight: 700;
+  color: #bae6fd;
+  background: var(--surface-deep);
+  border: 1px solid var(--accent);
+}
+
+.pill-link.green {
+  color: #bbf7d0;
+  border-color: var(--green);
+}
+
+.skill-card {
+  background: var(--surface-deep);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 15px 18px;
+  margin-top: 12px;
+}
+
+.skill-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.skill-top strong {
+  color: #fff;
+  font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+}
+
+.badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: #bae6fd;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+}
+
+.badge.top {
+  background: rgba(74, 222, 128, 0.14);
+  color: #bbf7d0;
+  border-color: rgba(74, 222, 128, 0.35);
+}
+
+.skill-card p {
+  margin-top: 6px;
+  font-size: clamp(0.88rem, 1vw, 0.98rem);
+  color: var(--muted);
+}
+
+.project-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  margin-top: 14px;
+}
+
+.project-card strong {
+  display: block;
+  color: var(--gold);
+  font-size: clamp(1.02rem, 1.25vw, 1.18rem);
+  margin-bottom: 6px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+
+.tab-btn {
+  background: #1e293b;
+  color: var(--sub);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: clamp(0.82rem, 0.95vw, 0.92rem);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  color: #04101e;
+  border-color: var(--accent);
+}
+.graph-box {
+  background: var(--surface-deep);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.graph-box h3 {
+  font-size: clamp(1.02rem, 1.2vw, 1.15rem);
+  color: #fff;
+}
+
+.graph-sub {
+  margin-top: 4px;
+  margin-bottom: 16px;
+  font-size: clamp(0.85rem, 0.98vw, 0.95rem);
+  color: var(--muted);
+}
+
+.bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  align-items: end;
+  height: 170px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 6px;
+}
+
+.bar-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.bar-fill {
+  width: 100%;
+  max-width: 38px;
+  border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(180deg, var(--accent), #2563eb);
+}
+
+.bar-day {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.row-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.row-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.track {
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.fill-green {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--green), var(--accent));
+}
+
+.fill-gold {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+
+.term {
+  background: var(--surface-deep);
+  border: 1px solid rgba(74, 222, 128, 0.5);
+  border-radius: 16px;
+  padding: 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9rem;
+  color: var(--green);
+  margin-bottom: 16px;
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mode-card {
+  background: var(--surface-deep);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.mode-card span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.mode-card strong {
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.puzzle-box {
+  background: var(--surface-deep);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.action-btn {
+  background: #1e293b;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.action-btn.primary {
+  background: var(--gold);
+  color: #060913;
+  border-color: var(--gold);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.chips button {
+  background: #1e293b;
+  color: #bae6fd;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chat-box {
+  height: 240px;
+  overflow-y: auto;
+  background: var(--surface-deep);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.msg {
+  max-width: 85%;
+  padding: 9px 13px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+}
+
+.msg.ai {
+  align-self: flex-start;
+  background: #1e293b;
+  color: #bae6fd;
+}
+
+.msg.me {
+  align-self: flex-end;
+  background: #0284c7;
+  color: #fff;
+}
+
+.send-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.send-row input {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-deep);
+  color: #fff;
+  font-size: 0.92rem;
+  outline: none;
+}
+
+.contact-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.contact-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #fff;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: #1e293b;
+  border: 1px solid var(--border);
+}
+
+@media (min-width: 680px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: 1.55fr 1fr;
+    align-items: center;
+  }
+
+  .hero-meta {
+    border-left: 1px solid var(--border);
+    padding-left: 24px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tile.featured {
+    grid-column: span 2;
+  }
 }
 </style>
 </head>
-<body><canvas id="space-bg" aria-hidden="true"></canvas>h
-
-<div class="wallpaper"></div>
+<body>
 
 <header class="topbar">
-  <button class="brand" type="button" onclick="showScreen('home')">🏠 Muhammad Shakeeb</button>
-  <div class="clock" id="menuClock">--:--:-- SL</div>
+  <button type="button" class="brand" onclick="openHome()">
+    <span class="live-dot"></span>
+    <span>Muhammad Shakeeb</span>
+  </button>
+  <div class="clock" id="clock">--:--:-- SL</div>
 </header>
-<!-- HOME VIEW -->
-<main class="view screen active" id="screen-home">
-  <div class="profile-card" onclick="showScreen('about')">
-    <img src="IMG-20261120-WA0055.jpg" alt="Muhammad Shakeeb" onclick="event.stopPropagation();alert('Thanks for stopping by!')">
-    <div class="profile-meta">
-      <h1>Muhammad Shakeeb</h1>
-      <p class="profile-role" id="subRole"></p>
-            <p class="profile-goal">Primarily seeking Full Stack &amp; QA internships; also open to Quantitative Dev, AI/CS, or Knowledge Management roles • Remote or Hybrid (Batticaloa / Colombo).</p>
-      <div class="loc-tag">📍 Valaichenai, Batticaloa &amp; Maradana, Colombo • <span id="osActivity">Loading...</span></div>
-    </div>
-  </div>
 
-  <div class="section-menu">
-    <button class="menu-item" type="button" onclick="showScreen('about')">
-      <div class="glyph">👨‍💻</div>
-      <div class="menu-txt"><strong>About</strong><small>Background &amp; work approach</small></div>
-    </button>
-    <button class="menu-item" type="button" onclick="showScreen('ai')">
-      <div class="glyph">🤖</div>
-      <div class="menu-txt"><strong>Portfolio AI</strong><small>Ask about my profile</small></div>
-    </button>
-    <button class="menu-item" type="button" onclick="showScreen('live')">
-      <div class="glyph">🔴</div>
-      <div class="menu-txt"><strong>Live Feed</strong><small>Focus mode &amp; logic check</small></div>
-    </button>
-    <button class="menu-item" type="button" onclick="showScreen('edu')">
-      <div class="glyph">🎓</div>
-      <div class="menu-txt"><strong>Education</strong><small>OUSL, CASED &amp; school</small></div>
-    </button>
-    <button class="menu-item" type="button" onclick="showScreen('skills')">
-      <div class="glyph">🛠️</div>
-      <div class="menu-txt"><strong>Skills</strong><small>Languages &amp; practical use</small></div>
-    </button>
-    <button class="menu-item" type="button" onclick="showScreen('projects')">
-      <div class="glyph">🚀</div>
-      <div class="menu-txt"><strong>Projects</strong><small>3D Globe, portfolio &amp; builds</small></div>
-    </button>
-    <button class="menu-item" type="button" onclick="showScreen('graphs')">
-      <div class="glyph">📈</div>
-      <div class="menu-txt"><strong>Graphs</strong><small>Rhythm, growth &amp; focus mix</small></div>
-    </button>
-    <button class="menu-item" type="button" onclick="showScreen('cv')">
-      <div class="glyph">📄</div>
-      <div class="menu-txt"><strong>CV</strong><small>Summary &amp; full CV request</small></div>
-    </button>
-    <button class="menu-item" type="button" onclick="showScreen('contact')">
-      <div class="glyph">📩</div>
-      <div class="menu-txt"><strong>Connect</strong><small>WhatsApp, email &amp; links</small></div>
-    </button>
-  </div>
+<main class="wrap">
+  <section id="home" class="screen active">
+    <div class="hero">
+      <div class="hero-main">
+        <img src="avatar.jpg" alt="Muhammad Shakeeb" class="avatar">
+        <div class="hero-info">
+          <h1>Muhammad Shakeeb</h1>
+          <div class="hero-sub">C · HTML/CSS · Python · Java</div>
+          <p class="hero-copy">
+            Primarily seeking Full Stack &amp; QA internships; also open to Quantitative Dev, AI/CS, or Knowledge Management roles · Remote or Hybrid (Batticaloa / Colombo).
+          </p>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-pill">Valaichenai, Batticaloa &amp; Maradana, Colombo</div>
+        <div class="meta-pill" id="focus-status">Loading focus status...</div>
+      </div>
+    </div>
+    <div class="grid">
+      <button type="button" class="tile featured" onclick="openScreen('projects')">
+        <div class="tile-icon">🚀</div>
+        <div class="tile-text">
+          <strong>Projects</strong>
+          <small>3D Globe, portfolio &amp; builds</small>
+        </div>
+        <span class="tile-arrow">→</span>
+      </button>
+
+      <button type="button" class="tile" onclick="openScreen('about')">
+        <div class="tile-icon">👨‍💻</div>
+        <div class="tile-text">
+          <strong>About</strong>
+          <small>Background &amp; work approach</small>
+        </div>
+        <span class="tile-arrow">→</span>
+      </button>
+
+      <button type="button" class="tile" onclick="openScreen('ai')">
+        <div class="tile-icon">🤖</div>
+        <div class="tile-text">
+          <strong>Portfolio AI</strong>
+          <small>Ask about my profile</small>
+        </div>
+        <span class="tile-arrow">→</span>
+      </button>
+
+      <button type="button" class="tile" onclick="openScreen('live')">
+        <div class="tile-icon">🔴</div>
+        <div class="tile-text">
+          <strong>Live Feed</strong>
+          <small>Focus mode &amp; logic check</small>
+        </div>
+        <span class="tile-arrow">→</span>
+      </button>
+
+      <button type="button" class="tile" onclick="openScreen('education')">
+        <div class="tile-icon">🎓</div>
+        <div class="tile-text">
+          <strong>Education</strong>
+          <small>OUSL, CASED &amp; school</small>
+        </div>
+        <span class="tile-arrow">→</span>
+      </button>
+
+      <button type="button" class="tile" onclick="openScreen('skills')">
+        <div class="tile-icon">🛠️</div>
+        <div class="tile-text">
+          <strong>Skills</strong>
+          <small>Languages &amp; practical use</small>
+        </div>
+        <span class="tile-arrow">→</span>
+      </button>
+
+      <button type="button" class="tile" onclick="openScreen('graphs')">
+        <div class="tile-icon">📈</div>
+        <div class="tile-text">
+          <strong>Graphs</strong>
+          <small>Rhythm, growth &amp; focus mix</small>
+        </div>
+        <span class="tile-arrow">→</span>
+      </button>
+
+      <button type="button" class="tile" onclick="openScreen('cv')">
+        <div class="tile-icon">📄</div>
+        <div class="tile-text">
+          <strong>CV</strong>
+          <small>Summary &amp; full CV request</small>
+        </div>
+        <span class="tile-arrow">→</span>
+      </button>
+
+      <button type="button" class="tile" onclick="openScreen('connect')">
+        <div class="tile-icon">📩</div>
+        <div class="tile-text">
+          <strong>Connect</strong>
+          <small>WhatsApp, email &amp; links</small>
+        </div>
+        <span class="tile-arrow">→</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="about" class="screen">
+    <div class="screen-bar">
+      <button type="button" class="back-btn" onclick="openHome()">← Back</button>
+      <span class="screen-label">👨‍💻 About</span>
+    </div>
+    <div class="panel">
+      <h2>About Muhammad Shakeeb</h2>
+      <p>
+        I am a Computer Science undergraduate from Valaichenai studying at the Open University of Sri Lanka (OUSL), alongside Chemistry and Physics, and I completed a Diploma in IT and AI at CASED Institute in 2026.
+      </p>
+      <p>
+        I build hands-on web and programming projects directly from my phone and laptop, focusing on C, HTML/CSS, Python, Java, and AI fundamentals while learning through real trial and error.
+      </p>
+      <p>
+        I am looking for practical internship opportunities—remote or hybrid in Batticaloa or Colombo—where I can contribute, learn from experienced engineers, and grow steadily.
+      </p>
+      <div class="quote-box">
+        "Understand the problem first, build thoughtfully, and keep improving every day."
+      </div>
+    </div>
+  </section>
+
+  <section id="ai" class="screen">
+    <div class="screen-bar">
+      <button type="button" class="back-btn" onclick="openHome()">← Back</button>
+      <span class="screen-label">🤖 Portfolio AI</span>
+    </div>
+    <div class="panel">
+      <h2>Ask Portfolio AI</h2>
+      <p>Answers strictly about Shakeeb's education, skills, projects, availability, and contact.</p>
+      <div class="chips">
+        <button type="button" onclick="quickAsk('education')">🎓 Education</button>
+        <button type="button" onclick="quickAsk('skills')">🛠️ Skills</button>
+        <button type="button" onclick="quickAsk('projects')">🚀 Projects</button>
+        <button type="button" onclick="quickAsk('contact')">📩 Contact</button>
+      </div>
+      <div class="chat-box" id="chat-box">
+        <div class="msg ai">Hi! Ask me about Shakeeb's education, skills, projects, internship availability, or contact details.</div>
+      </div>
+      <div class="chips" style="margin-top: 10px;">
+        <button type="button" onclick="quickAsk('ousl')">🎓 OUSL &amp; CASED</button>
+        <button type="button" onclick="quickAsk('globe')">🌍 3D Globe Repo</button>
+        <button type="button" onclick="quickAsk('language')">⚡ Strongest Language</button>
+      </div>
+      <div class="send-row">
+        <input type="text" id="chat-input" placeholder="Type a question..." onkeydown="if(event.key==='Enter')sendMsg()">
+        <button type="button" class="action-btn primary" onclick="sendMsg()">Ask</button>
+      </div>
+    </div>
+  </section>
+  <section id="live" class="screen">
+    <div class="screen-bar">
+      <button type="button" class="back-btn" onclick="openHome()">← Back</button>
+      <span class="screen-label">🔴 Live Feed</span>
+    </div>
+    <div class="panel">
+      <h2>Live Mode &amp; Logic</h2>
+      <div class="term">$ shakeeb@dev:~$ status --active</div>
+      <div class="mode-grid">
+        <div class="mode-card">
+          <span>Daily Focus Mode</span>
+          <strong id="mode-focus">Deep Focus</strong>
+        </div>
+        <div class="mode-card">
+          <span>Workflow</span>
+          <strong>Build &amp; Debug</strong>
+        </div>
+        <div class="mode-card">
+          <span>Availability</span>
+          <strong>Remote / Hybrid</strong>
+        </div>
+      </div>
+      <div class="puzzle-box">
+        <strong>Mini Logic Challenge</strong>
+        <p id="puzzle-q" style="margin-top: 8px; color: #fff;"></p>
+        <p id="puzzle-a" style="margin-top: 8px; color: var(--green); display: none;"></p>
+        <div class="btn-row">
+          <button type="button" class="action-btn" onclick="toggleAnswer()">💡 Show / Hide Answer</button>
+          <button type="button" class="action-btn primary" onclick="nextPuzzle()">↻ Next Puzzle</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="screen">
+    <div class="screen-bar">
+      <button type="button" class="back-btn" onclick="openHome()">← Back</button>
+      <span class="screen-label">🎓 Education</span>
+    </div>
+    <div class="panel">
+      <h2>Education Journey</h2>
+      <div class="edu-item">
+        <strong>Current — BSc in Computer Science</strong>
+        <p>Open University of Sri Lanka (OUSL) — CS Major with Chemistry &amp; Physics</p>
+        <a href="https://ou.ac.lk/" target="_blank" rel="noopener" class="pill-link">Official OUSL →</a>
+      </div>
+      <div class="edu-item">
+        <strong>Completed (2026) — Diploma in IT &amp; AI</strong>
+        <p>CASED Institute, Sri Lanka</p>
+        <a href="https://mskb2005.github.io/my-portfolio/" target="_blank" rel="noopener" class="pill-link green">CASED Diploma</a>
+      </div>
+      <div class="edu-item">
+        <strong>Secondary School — BT/BC Annoor National School</strong>
+        <p>Valaichenai, Batticaloa</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="screen">
+    <div class="screen-bar">
+      <button type="button" class="back-btn" onclick="openHome()">← Back</button>
+      <span class="screen-label">🛠️ Skills</span>
+    </div>
+    <div class="panel">
+      <h2>Technical Skills &amp; Practical Focus</h2>
+      <p>Grounded in coursework, diploma training, and self-driven builds.</p>
+
+      <div class="skill-card">
+        <div class="skill-top">
+          <strong>C Programming</strong>
+          <span class="badge top">Strongest Foundation</span>
+        </div>
+        <p>Core control flow, loops, functions, pointers, and step-by-step logic problem solving.</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-top">
+          <strong>HTML &amp; CSS</strong>
+          <span class="badge">Hands-On Builds</span>
+        </div>
+        <p>Responsive layouts, multi-screen interfaces, animations, and deploying static sites on GitHub Pages and Netlify.</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-top">
+          <strong>Python</strong>
+          <span class="badge">Active Practice</span>
+        </div>
+        <p>Scripting, data structures, and experimenting with AI and automation workflows.</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-top">
+          <strong>Java &amp; JavaScript</strong>
+          <span class="badge">Active Practice</span>
+        </div>
+        <p>Object-oriented programming concepts in Java and interactive DOM/UI behavior in JavaScript.</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-top">
+          <strong>IT &amp; AI Fundamentals</strong>
+          <span class="badge">2026 Diploma</span>
+        </div>
+        <p>Foundational concepts from CASED Institute paired with analytical habits from CS, Physics, and Chemistry.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="screen">
+    <div class="screen-bar">
+      <button type="button" class="back-btn" onclick="openHome()">← Back</button>
+      <span class="screen-label">🚀 Projects</span>
+    </div>
+    <div class="panel">
+      <h2>Projects</h2>
+
+      <div class="project-card">
+        <strong>1. 3D Interactive World Globe</strong>
+        <p>Interactive 3D globe covering 197 countries and capitals with touch spin/zoom, map modes, and distance measurement.</p>
+        <a href="https://github.com/mskb2005/easing-playground" target="_blank" rel="noopener" class="pill-link">Source Code →</a>
+        <a href="https://mskb2005.github.io/easing-playground/" target="_blank" rel="noopener" class="pill-link green">Live Demo →</a>
+      </div>
+
+      <div class="project-card">
+        <strong>2. Personal Portfolio &amp; Multi-Screen Hub</strong>
+        <p>Custom-coded HTML/CSS/JS portfolio featuring dedicated section views, visual graphs, live focus/logic tools, and Portfolio AI.</p>
+        <a href="https://github.com/mskb2005/my-portfolio" target="_blank" rel="noopener" class="pill-link">Source Code →</a>
+      </div>
+
+      <div class="project-card">
+        <strong>3. C, Python &amp; AI Practice Repositories</strong>
+        <p>Ongoing exercises and small experiments focused on clean logic, debugging, and practical problem solving.</p>
+        <a href="https://github.com/mskb2005" target="_blank" rel="noopener" class="pill-link">View GitHub →</a>
+      </div>
+    </div>
+  </section>
+  <section id="graphs" class="screen">
+    <div class="screen-bar">
+      <button type="button" class="back-btn" onclick="openHome()">← Back</button>
+      <span class="screen-label">📈 Graphs</span>
+    </div>
+    <div class="panel">
+      <h2>Visual Rhythm &amp; Focus Graphs</h2>
+      <p>Personal self-tracking estimates of weekly study routine, education stages, and target internship focus.</p>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" onclick="showGraph('weekly', this)">📅 Weekly Rhythm</button>
+        <button type="button" class="tab-btn" onclick="showGraph('stages', this)">🧭 Milestone Stages</button>
+        <button type="button" class="tab-btn" onclick="showGraph('focus', this)">💼 Internship Focus</button>
+      </div>
+
+      <div id="graph-weekly" class="graph-box">
+        <h3>Weekly Study &amp; Practice Rhythm</h3>
+        <p class="graph-sub">Typical weekly hours across coursework, coding practice, and project building.</p>
+        <div class="bars">
+          <div class="bar-col"><span class="bar-val">4.5h</span><div class="bar-fill" style="height: 75%;"></div><span class="bar-day">Mon</span></div>
+          <div class="bar-col"><span class="bar-val">4.0h</span><div class="bar-fill" style="height: 66%;"></div><span class="bar-day">Tue</span></div>
+          <div class="bar-col"><span class="bar-val">5.0h</span><div class="bar-fill" style="height: 83%;"></div><span class="bar-day">Wed</span></div>
+          <div class="bar-col"><span class="bar-val">4.5h</span><div class="bar-fill" style="height: 75%;"></div><span class="bar-day">Thu</span></div>
+          <div class="bar-col"><span class="bar-val">3.5h</span><div class="bar-fill" style="height: 58%;"></div><span class="bar-day">Fri</span></div>
+          <div class="bar-col"><span class="bar-val">6.0h</span><div class="bar-fill" style="height: 100%;"></div><span class="bar-day">Sat</span></div>
+          <div class="bar-col"><span class="bar-val">5.5h</span><div class="bar-fill" style="height: 91%;"></div><span class="bar-day">Sun</span></div>
+        </div>
+      </div>
+
+      <div id="graph-stages" class="graph-box" style="display: none;">
+        <h3>Academic &amp; Build Progression</h3>
+        <p class="graph-sub">Progression from secondary school in Valaichenai to OUSL, CASED (2026), and live builds.</p>
+        <div class="row-list">
+          <div class="row-item">
+            <div class="row-head"><span>1. Annoor National School (Valaichenai)</span><span>Foundation</span></div>
+            <div class="track"><div class="fill-green" style="width: 100%;"></div></div>
+          </div>
+          <div class="row-item">
+            <div class="row-head"><span>2. OUSL BSc CS + Chemistry &amp; Physics</span><span>In Progress</span></div>
+            <div class="track"><div class="fill-green" style="width: 70%;"></div></div>
+          </div>
+          <div class="row-item">
+            <div class="row-head"><span>3. CASED Diploma in IT &amp; AI (2026)</span><span>Completed</span></div>
+            <div class="track"><div class="fill-green" style="width: 100%;"></div></div>
+          </div>
+          <div class="row-item">
+            <div class="row-head"><span>4. Live Web &amp; Interactive Builds</span><span>Active</span></div>
+            <div class="track"><div class="fill-green" style="width: 80%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="graph-focus" class="graph-box" style="display: none;">
+        <h3>Personal Internship Focus Split</h3>
+        <p class="graph-sub">Open to Remote or Hybrid (Batticaloa / Colombo).</p>
+        <div class="row-list">
+          <div class="row-item">
+            <div class="row-head"><span>Full Stack Development Intern</span><span>30%</span></div>
+            <div class="track"><div class="fill-gold" style="width: 30%;"></div></div>
+          </div>
+          <div class="row-item">
+            <div class="row-head"><span>Quality Assurance (QA) Intern</span><span>25%</span></div>
+            <div class="track"><div class="fill-gold" style="width: 25%;"></div></div>
+          </div>
+          <div class="row-item">
+            <div class="row-head"><span>AI &amp; CS / Knowledge Mgmt Intern</span><span>25%</span></div>
+            <div class="track"><div class="fill-gold" style="width: 25%;"></div></div>
+          </div>
+          <div class="row-item">
+            <div class="row-head"><span>Quantitative Development Intern</span><span>20%</span></div>
+            <div class="track"><div class="fill-gold" style="width: 20%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cv" class="screen">
+    <div class="screen-bar">
+      <button type="button" class="back-btn" onclick="openHome()">← Back</button>
+      <span class="screen-label">📄 CV</span>
+    </div>
+    <div class="panel">
+      <h2>CV Summary</h2>
+      <p><strong>Name:</strong> Muhammad Shakeeb</p>
+      <p><strong>Education:</strong> BSc Computer Science (Major) + Chemistry &amp; Physics — Open University of Sri Lanka (OUSL)</p>
+      <p><strong>Diploma:</strong> Diploma in IT &amp; AI — CASED Institute (2026)</p>
+      <p><strong>Core Languages &amp; Areas:</strong> C, HTML &amp; CSS, Python, Java, JavaScript, AI Fundamentals</p>
+      <p><strong>Target Internships:</strong> Full Stack Development &amp; Quality Assurance (QA); also open to Quantitative Dev, AI/CS, and Knowledge Management roles</p>
+      <p><strong>Availability:</strong> Remote or Hybrid (Batticaloa / Colombo)</p>
+      <p><strong>Email:</strong> mgmshakeeb2005@gmail.com</p>
+      <a href="https://wa.me/94726958015" target="_blank" rel="noopener" class="pill-link green">Request Full CV on WhatsApp →</a>
+    </div>
+  </section>
+
+  <section id="connect" class="screen">
+    <div class="screen-bar">
+      <button type="button" class="back-btn" onclick="openHome()">← Back</button>
+      <span class="screen-label">📩 Connect</span>
+    </div>
+    <div class="panel">
+      <h2>Let's Connect</h2>
+      <p>Based around Valaichenai &amp; Batticaloa, with availability for remote or hybrid roles in Batticaloa or Colombo.</p>
+      <div class="contact-links">
+        <a href="https://wa.me/94726958015" target="_blank" rel="noopener" class="contact-btn">WhatsApp (+94 72 695 8015)</a>
+        <a href="mailto:mgmshakeeb2005@gmail.com" class="contact-btn">mgmshakeeb2005@gmail.com</a>
+        <a href="https://www.linkedin.com/in/muhammad-shakeeb-41a12b44b" target="_blank" rel="noopener" class="contact-btn">LinkedIn</a>
+        <a href="https://github.com/mskb2005" target="_blank" rel="noopener" class="contact-btn">GitHub — mskb2005</a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<!-- ABOUT -->
-<section class="view screen" id="screen-about">
-  <div class="screen-head">
-    <button class="back-btn" type="button" onclick="showScreen('home')">← Back</button>
-    <span class="screen-tag">👨‍💻 About</span>
-  </div>
-  <div class="panel">
-    <h2>About Muhammad Shakeeb</h2>
-    <p>I am a Computer Science undergraduate from Valaichenai studying at the Open University of Sri Lanka (OUSL), alongside Chemistry and Physics, and I completed a Diploma in IT and AI at CASED Institute in 2026.</p>
-    <p>I build hands-on web and programming projects directly from my phone and laptop, focusing on C, HTML/CSS, Python, Java, and AI fundamentals while learning through real trial and error.</p>
-    <p>I am looking for practical internship opportunities—remote or hybrid in Batticaloa or Colombo—where I can contribute, learn from experienced engineers, and grow steadily.</p>
-    <p style="color:var(--accent);font-style:italic;text-align:center">"Understand the problem first, build thoughtfully, and keep improving every day."</p>
-  </div>
-</section>
-
-<!-- PORTFOLIO AI -->
-<section class="view screen" id="screen-ai">
-  <div class="screen-head">
-    <button class="back-btn" type="button" onclick="showScreen('home')">← Back</button>
-    <span class="screen-tag">🤖 Portfolio AI</span>
-  </div>
-  <div class="panel">
-    <h2>Ask Portfolio AI</h2>
-    <p style="font-size:13px;color:var(--muted)">Answers strictly about <b style="color:var(--highlight)">Shakeeb's education, skills, projects, availability, and contact</b>.</p>
-    <div class="ai-chips">
-      <button type="button" onclick="presetQ('education')">🎓 Education</button>
-      <button type="button" onclick="presetQ('skills')">🛠️ Skills</button>
-      <button type="button" onclick="presetQ('projects')">🚀 Projects</button>
-      <button type="button" onclick="presetQ('contact')">📩 Contact</button>
-    </div>
-    <div class="chat-box" id="osChat">
-      <div class="m m-ai">👋 Hi! Ask me about Shakeeb's education, skills, projects, internship availability, or contact details.</div>
-    </div>
-    <div class="follow-row" id="osFollow">
-      <button type="button" onclick="presetQ('education')">🎓 OUSL &amp; CASED</button>
-      <button type="button" onclick="presetQ('projects')">🌍 3D Globe Repo</button>
-      <button type="button" onclick="presetQ('skills')">⚡ Strongest Language</button>
-    </div>
-    <div class="send-row">
-      <input id="osInput" type="text" placeholder="Type your question..." onkeypress="if(event.key==='Enter') runAI()">
-      <button type="button" onclick="runAI()">Ask</button>
-    </div>
-  </div>
-</section>
-
-<!-- LIVE FEED -->
-<section class="view screen" id="screen-live">
-  <div class="screen-head">
-    <button class="back-btn" type="button" onclick="showScreen('home')">← Back</button>
-    <span class="screen-tag">🔴 Live Feed</span>
-  </div>
-  <div class="panel">
-    <h2>Live Mode &amp; Logic</h2>
-    <div class="term-box">$ shakeeb@dev:~$ <span id="osTerm"></span><span>▌</span></div>
-
-    <div class="p-box">
-      <b>Daily Focus Mode <span id="focusSlotTag" style="font-size:12px;color:var(--accent)"></span></b>
-      <div class="ai-chips" style="margin-top:8px">
-        <button type="button" onclick="setFocusMode(0, true)">🎯 Deep Focus</button>
-        <button type="button" onclick="setFocusMode(1, true)">🛠️ Build &amp; Debug</button>
-        <button type="button" onclick="setFocusMode(2, true)">💼 Remote / Hybrid</button>
-      </div>
-      <p id="focusDesc" style="margin-top:6px">Loading focus mode...</p>
-    </div>
-
-    <div class="p-box">
-      <b>Mini Logic Challenge (Auto-rotates every 20m)</b>
-      <p id="logicQ" style="margin-top:6px;color:#fef08a;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace">Loading challenge...</p>
-      <div style="margin-top:8px">
-        <button class="link-pill green" type="button" style="cursor:pointer" onclick="toggleLogicAns()">💡 Show / Hide Answer</button>
-        <button class="link-pill" type="button" style="cursor:pointer" onclick="nextLogicManual()">↻ Next Puzzle</button>
-      </div>
-      <p id="logicA" style="display:none;margin-top:8px;color:#bbf7d0;font-size:13.5px"></p>
-    </div>
-
-    <div class="note-box" id="osQuote">Loading...</div>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-<section class="view screen" id="screen-edu">
-  <div class="screen-head">
-    <button class="back-btn" type="button" onclick="showScreen('home')">← Back</button>
-    <span class="screen-tag">🎓 Education</span>
-  </div>
-  <div class="panel">
-    <h2>Education Journey</h2>
-    <div class="edu-box"><b>Current — BSc in Computer Science</b><br><span>Open University of Sri Lanka (OUSL) — CS Major with Chemistry &amp; Physics</span><br><a class="link-pill" href="https://ou.ac.lk" target="_blank" rel="noopener noreferrer">🌐 Official OUSL → ou.ac.lk</a></div>
-    <div class="edu-box"><b>Completed (2026) — Diploma in IT &amp; AI</b><br><span>CASED Institute, Sri Lanka</span><br><a class="link-pill" href="https://share.google/3Szfp0XyzKnJTM7Jy" target="_blank" rel="noopener noreferrer">🌐 Official CASED →</a></div>
-    <div class="edu-box"><b>Secondary School — BT/BC Annoor National School</b><br><span>Valaichenai, Batticaloa</span></div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section class="view screen" id="screen-skills">
-  <div class="screen-head">
-    <button class="back-btn" type="button" onclick="showScreen('home')">← Back</button>
-    <span class="screen-tag">🛠️ Skills</span>
-  </div>
-  <div class="panel">
-    <h2>Technical Skills &amp; Practical Focus</h2>
-    <p style="font-size:13px;color:var(--muted)">Grounded in coursework, diploma training, and self-driven builds rather than artificial scores.</p>
-
-    <div class="skill-item">
-      <div class="skill-head"><span>C Programming</span><span class="skill-badge top">Strongest Foundation</span></div>
-      <p class="skill-note">Core control flow, loops, functions, pointers, and step-by-step logic problem solving.</p>
-    </div>
-    <div class="skill-item">
-      <div class="skill-head"><span>HTML &amp; CSS</span><span class="skill-badge top">Hands-On Builds</span></div>
-      <p class="skill-note">Responsive layouts, multi-screen interfaces, animations, and deploying static sites on GitHub Pages and Netlify.</p>
-    </div>
-    <div class="skill-item">
-      <div class="skill-head"><span>Python</span><span class="skill-badge">Active Practice</span></div>
-      <p class="skill-note">Scripting, data structures, and experimenting with AI and automation workflows.</p>
-    </div>
-    <div class="skill-item">
-      <div class="skill-head"><span>Java &amp; JavaScript</span><span class="skill-badge">Active Practice</span></div>
-      <p class="skill-note">Object-oriented programming concepts in Java and interactive DOM/UI behavior in JavaScript.</p>
-    </div>
-    <div class="skill-item">
-      <div class="skill-head"><span>IT &amp; AI Fundamentals</span><span class="skill-badge">2026 Diploma</span></div>
-      <p class="skill-note">Foundational concepts from CASED Institute paired with analytical habits from CS, Physics, and Chemistry.</p>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section class="view screen" id="screen-projects">
-  <div class="screen-head">
-    <button class="back-btn" type="button" onclick="showScreen('home')">← Back</button>
-    <span class="screen-tag">🚀 Projects</span>
-  </div>
-  <div class="panel">
-    <h2>Projects</h2>
-    <div class="p-box">
-      <b>1. 3D Interactive World Globe</b>
-      <p>Interactive 3D globe covering 197 countries and capitals with touch spin/zoom, map modes, and distance measurement.</p>
-      <a class="link-pill" href="https://github.com/mskb2005/easing-playground" target="_blank" rel="noopener noreferrer">💻 Source Code →</a>
-      <a class="link-pill green" href="https://mskb2005.github.io/easing-playground/" target="_blank" rel="noopener noreferrer">🌐 Live Demo →</a>
-    </div>
-    <div class="p-box">
-      <b>2. Personal Portfolio &amp; Multi-Screen Hub</b>
-      <p>Custom-coded HTML/CSS/JS portfolio featuring dedicated section views, visual graphs, live focus/logic tools, and Portfolio AI.</p>
-      <a class="link-pill" href="https://github.com/mskb2005/my-portfolio" target="_blank" rel="noopener noreferrer">💻 Source Code →</a>
-    </div>
-    <div class="p-box">
-      <b>3. C, Python &amp; AI Practice Repositories</b>
-      <p>Ongoing exercises and small experiments focused on clean logic, debugging, and practical problem solving.</p>
-      <a class="link-pill" href="https://github.com/mskb2005" target="_blank" rel="noopener noreferrer">💻 View GitHub →</a>
-    </div>
-  </div>
-</section>
-
-<!-- GRAPHS -->
-<section class="view screen" id="screen-graphs">
-  <div class="screen-head">
-    <button class="back-btn" type="button" onclick="showScreen('home')">← Back</button>
-    <span class="screen-tag">📈 Graphs</span>
-  </div>
-  <div class="panel">
-    <h2>Visual Rhythm &amp; Focus Graphs</h2>
-    <p class="graph-note">Personal self-tracking estimates of weekly study routine, education stages, and target internship focus (not official grades or external metrics).</p>
-
-    <div class="graph-tabs">
-      <button class="graph-tab active" type="button" id="gtab-rhythm" onclick="switchGraph('rhythm')">📅 Weekly Rhythm</button>
-      <button class="graph-tab" type="button" id="gtab-milestones" onclick="switchGraph('milestones')">🧭 Milestone Stages</button>
-      <button class="graph-tab" type="button" id="gtab-focus" onclick="switchGraph('focus')">💼 Internship Focus</button>
-    </div>
-
-    <div class="graph-panel" id="gpanel-rhythm">
-      <h3>Weekly Study &amp; Practice Rhythm</h3>
-      <p class="g-sub">Typical weekly hours across coursework, coding practice, and project building.</p>
-      <div class="bar-chart">
-        <div class="bar-col"><span class="bar-val">4.5h</span><div class="bar-stem" style="height:75%"></div><span class="bar-day">Mon</span></div>
-        <div class="bar-col"><span class="bar-val">4.0h</span><div class="bar-stem" style="height:67%"></div><span class="bar-day">Tue</span></div>
-        <div class="bar-col"><span class="bar-val">5.0h</span><div class="bar-stem" style="height:83%"></div><span class="bar-day">Wed</span></div>
-        <div class="bar-col"><span class="bar-val">4.5h</span><div class="bar-stem" style="height:75%"></div><span class="bar-day">Thu</span></div>
-        <div class="bar-col"><span class="bar-val">3.5h</span><div class="bar-stem" style="height:58%"></div><span class="bar-day">Fri</span></div>
-        <div class="bar-col"><span class="bar-val">6.0h</span><div class="bar-stem" style="height:100%"></div><span class="bar-day">Sat</span></div>
-        <div class="bar-col"><span class="bar-val">5.5h</span><div class="bar-stem" style="height:92%"></div><span class="bar-day">Sun</span></div>
-      </div>
-    </div>
-
-    <div class="graph-panel" id="gpanel-milestones" style="display:none">
-      <h3>Academic &amp; Build Progression</h3>
-      <p class="g-sub">Progression from secondary school in Valaichenai to OUSL, CASED (2026), and live builds.</p>
-      <div class="stage-list">
-        <div class="stage-item">
-          <div class="stage-top"><span>1. Annoor National School (Valaichenai)</span><span class="stage-pill">Foundation</span></div>
-          <div class="stage-track"><div class="stage-fill" style="width:35%"></div></div>
-        </div>
-        <div class="stage-item">
-          <div class="stage-top"><span>2. OUSL BSc CS + Chemistry &amp; Physics</span><span class="stage-pill">In Progress</span></div>
-          <div class="stage-track"><div class="stage-fill" style="width:65%"></div></div>
-        </div>
-        <div class="stage-item">
-          <div class="stage-top"><span>3. CASED Diploma in IT &amp; AI (2026)</span><span class="stage-pill">Completed</span></div>
-          <div class="stage-track"><div class="stage-fill" style="width:85%"></div></div>
-        </div>
-        <div class="stage-item">
-          <div class="stage-top"><span>4. Live Web &amp; Interactive Builds</span><span class="stage-pill">Active</span></div>
-          <div class="stage-track"><div class="stage-fill" style="width:95%"></div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="graph-panel" id="gpanel-focus" style="display:none">
-      <h3>Personal Internship Focus Split</h3>
-      <p class="g-sub">How interest is split across target internship tracks • Open to Remote or Hybrid (Batticaloa / Colombo).</p>
-      <div class="mix-list">
-        <div class="mix-row">
-          <div class="mix-meta"><span>Full Stack Development Intern</span><span>30%</span></div>
-          <div class="mix-track"><div class="mix-fill" style="width:30%"></div></div>
-        </div>
-        <div class="mix-row">
-          <div class="mix-meta"><span>Quality Assurance (QA) Intern</span><span>25%</span></div>
-          <div class="mix-track"><div class="mix-fill" style="width:25%"></div></div>
-        </div>
-        <div class="mix-row">
-          <div class="mix-meta"><span>AI &amp; CS / Knowledge Mgmt Intern</span><span>25%</span></div>
-          <div class="mix-track"><div class="mix-fill" style="width:25%"></div></div>
-        </div>
-        <div class="mix-row">
-          <div class="mix-meta"><span>Quantitative Development Intern</span><span>20%</span></div>
-          <div class="mix-track"><div class="mix-fill" style="width:20%"></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CV -->
-<section class="view screen" id="screen-cv">
-  <div class="screen-head">
-    <button class="back-btn" type="button" onclick="showScreen('home')">← Back</button>
-    <span class="screen-tag">📄 CV</span>
-  </div>
-  <div class="panel">
-    <h2>CV Summary</h2>
-        <p><b>Name:</b> Muhammad Shakeeb<br>
-    <b>Education:</b> BSc Computer Science (Major) + Chemistry &amp; Physics — Open University of Sri Lanka (OUSL)<br>
-    <b>Diploma:</b> Diploma in IT &amp; AI — CASED Institute (2026)<br>
-    <b>Core Languages &amp; Areas:</b> C, HTML &amp; CSS, Python, Java, JavaScript, AI Fundamentals<br>
-    <b>Target Internships:</b> Primary focus on Full Stack Development &amp; Quality Assurance (QA); also open to Quantitative Dev, AI/CS, and Knowledge Management roles<br>
-    <b>Availability:</b> Remote or Hybrid (Batticaloa / Colombo)<br>
-    <b>Email:</b> mgmshakeeb2005@gmail.com</p>
-    <a class="link-pill green" href="https://wa.me/94726958015" target="_blank" rel="noopener noreferrer" style="margin-top:14px">📩 Request Full CV on WhatsApp →</a>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="view screen" id="screen-contact">
-  <div class="screen-head">
-    <button class="back-btn" type="button" onclick="showScreen('home')">← Back</button>
-    <span class="screen-tag">📩 Connect</span>
-  </div>
-  <div class="panel">
-    <h2>Let's Connect</h2>
-    <p style="font-size:13px;color:var(--muted)">Based around Valaichenai &amp; Batticaloa, with availability for remote or hybrid roles in Batticaloa or Colombo.</p>
-    <div class="c-list">
-      <a style="background:#f8fafc;color:#05070f" href="https://wa.me/94726958015" target="_blank" rel="noopener noreferrer">💬 WhatsApp (+94 72 695 8015)</a>
-      <a style="background:#2563eb" href="mailto:mgmshakeeb2005@gmail.com">📧 mgmshakeeb2005@gmail.com</a>
-      <a style="background:#0f172a;border:1px solid #475569" href="https://www.linkedin.com/in/muhammad-shakeeb-41a12b44b" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
-      <a style="background:#0d9488" href="https://x.com/" target="_blank" rel="noopener noreferrer">𝕏 Twitter / X</a>
-      <a style="background:#0284c7" href="https://github.com/mskb2005" target="_blank" rel="noopener noreferrer">💻 GitHub — mskb2005</a>
-    </div>
-  </div>
-</section>
 <script>
-function showScreen(name){
-  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-  const target = document.getElementById("screen-" + name) || document.getElementById("screen-home");
-  target.classList.add("active");
-  window.scrollTo({top: 0, behavior: "instant"});
-}
+const puzzles = [
+  { q: "What is printed if x = 2 and x += x * 3?", a: "8 (multiplication runs first: 2 * 3 = 6, then 2 + 6 = 8)." },
+  { q: "Which data structure uses LIFO order?", a: "Stack (Last In, First Out)." },
+  { q: "Time complexity of binary search on a sorted array of n items?", a: "O(log n)." }
+];
+let pIdx = 0;
 
-function switchGraph(key){
-  ["rhythm", "milestones", "focus"].forEach(k => {
-    const tab = document.getElementById("gtab-" + k);
-    const panel = document.getElementById("gpanel-" + k);
-    if(tab) tab.classList.toggle("active", k === key);
-    if(panel) panel.style.display = (k === key) ? "block" : "none";
-  });
-}
-
-// Sub-role Typing & Sri Lanka Clock
-const subRoles = ["BSc CS Student (OUSL)","Diploma IT & AI (CASED)","C • HTML/CSS • Python • Java"];
-let srI = 0, scI = 0, sDel = false;
-function typeSubRole(){
-  const el = document.getElementById("subRole");
-  if(!el) return;
-  const txt = subRoles[srI];
-  el.textContent = sDel ? txt.slice(0,--scI) : txt.slice(0,++scI);
-  if(!sDel && scI === txt.length){ sDel = true; setTimeout(typeSubRole, 1200); return; }
-  if(sDel && scI === 0){ sDel = false; srI = (srI + 1) % subRoles.length; }
-  setTimeout(typeSubRole, sDel ? 38 : 75);
-}
-typeSubRole();
-
-const slClockFmt = new Intl.DateTimeFormat("en-LK",{
-  timeZone:"Asia/Colombo",
-  hour:"2-digit",
-  minute:"2-digit",
-  second:"2-digit",
-  hour12:false
-});
-const slHourFmt = new Intl.DateTimeFormat("en-US",{
-  timeZone:"Asia/Colombo",
-  hour:"numeric",
-  hour12:false
-});
-
-function tickOS(){
-  const clk = document.getElementById("menuClock");
-  const act = document.getElementById("osActivity");
+function updateClock() {
   const now = new Date();
-  if(clk) clk.textContent = slClockFmt.format(now) + " SL";
-  if(!act) return;
-  const hr = parseInt(slHourFmt.format(now), 10);
-  if(hr<5) act.textContent = "😴 Late night rest";
-  else if(hr<7) act.textContent = "🌅 Morning start";
-  else if(hr<10) act.textContent = "📚 Coursework & study";
-  else if(hr<13) act.textContent = "💻 Building & learning";
-  else if(hr<14) act.textContent = "🍛 Midday break";
-  else if(hr<17) act.textContent = "💻 Coding practice";
-  else if(hr<19) act.textContent = "🌇 Afternoon break";
-  else if(hr<22) act.textContent = "💻 Projects & AI";
-  else act.textContent = "🌙 Wrapping up";
-}
-setInterval(tickOS, 1000);
-tickOS();
-
-// Live Terminal & Quotes
-const osCmds = [
-  "git add . && git status",
-  "git commit -m 'refine mobile portfolio'",
-  "python practice.py --check",
-  "/* clean logic, steady progress */"
-];
-let cLine = 0, cChar = 0;
-function typeTerm(){
-  const line = osCmds[cLine];
-  const el = document.getElementById("osTerm");
-  if(el) el.textContent = line.slice(0,++cChar);
-  if(cChar >= line.length){ setTimeout(()=>{ cLine=(cLine+1)%osCmds.length; cChar=0; }, 1200); }
-  setTimeout(typeTerm, 55);
-}
-typeTerm();
-
-const osNotes = [
-  "\"Understand the problem first, then write clean steps to solve it.\"",
-  "\"Consistent daily practice beats rushing.\"",
-  "\"Every bug traced teaches something practical.\"",
-  "\"From Valaichenai, building step by step.\"",
-  "\"Open to remote or hybrid internships in Batticaloa or Colombo.\""
-];
-let nIdx = 0;
-function nextNote(){
-  const qb = document.getElementById("osQuote");
-  if(qb){ qb.textContent = osNotes[nIdx]; nIdx = (nIdx + 1) % osNotes.length; }
-}
-nextNote();
-setInterval(nextNote, 5000);
-
-// Portfolio AI
-function mentionsC(q){
-  const words = q.replace(/[^a-z0-9\s]/g, " ").trim().split(/\s+/);
-  return words.includes("c");
+  const sl = now.toLocaleTimeString("en-GB", { timeZone: "Asia/Colombo", hour12: false });
+  document.getElementById("clock").textContent = sl + " SL";
+  const hr = Number(now.toLocaleString("en-GB", { timeZone: "Asia/Colombo", hour: "numeric", hour12: false }));
+  const mode = hr >= 5 && hr < 12 ? "Morning Study & Logic" : hr >= 12 && hr < 18 ? "Afternoon Build Sprint" : "Evening Code & Review";
+  document.getElementById("focus-status").textContent = mode;
+  document.getElementById("mode-focus").textContent = mode;
 }
 
-function replyAI(raw){
-  const q = raw.toLowerCase().trim();
-  if(q.includes("edu")||q.includes("study")||q.includes("university")||q.includes("school")||q.includes("cased")||q.includes("ousl")||q.includes("diploma")||q.includes("degree")||q.includes("chem")||q.includes("phys")){
-    return {
-      text: "📚 Shakeeb's Education: BSc in Computer Science (major) with Chemistry & Physics at Open University of Sri Lanka (OUSL), Diploma in IT & AI at CASED Institute (2026), and secondary school at BT/BC Annoor National School, Valaichenai.",
-      chips: [["🛠️ Skills","skills"],["🚀 Projects","projects"],["📩 Contact","contact"]]
-    };
-  }
-    if(q.includes("skill")||q.includes("code")||q.includes("python")||q.includes("html")||q.includes("css")||q.includes("java")||mentionsC(q)||q.includes("intern")||q.includes("quant")||q.includes("qa")||q.includes("full stack")||q.includes("knowledge")){
-    return {
-      text: "🛠️ Shakeeb's Skills & Focus: Strongest foundation in C, hands-on HTML & CSS builds, active practice in Python, Java, and JavaScript, plus IT & AI fundamentals from CASED. Primarily seeking Full Stack and QA internships, while also open to Quantitative Dev, AI/CS, and Knowledge Management roles (remote or hybrid in Batticaloa / Colombo).",
-      chips: [["🚀 Projects","projects"],["🎓 Education","education"],["📩 Contact","contact"]]
-    };
-  }
-  if(q.includes("project")||q.includes("globe")||q.includes("repo")||q.includes("github")||q.includes("portfolio")){
-    return {
-      text: "🚀 Shakeeb's Projects: 1) 3D Interactive World Globe (197 countries & capitals) at github.com/mskb2005/easing-playground. 2) Personal multi-screen portfolio at github.com/mskb2005/my-portfolio. 3) Ongoing C, Python, and AI practice repositories.",
-      chips: [["🛠️ Skills","skills"],["📩 Contact","contact"],["🎓 Education","education"]]
-    };
-  }
-  if(q.includes("contact")||q.includes("whatsapp")||q.includes("email")||q.includes("phone")||q.includes("linkedin")||q.includes("reach")||q.includes("colombo")||q.includes("batticaloa")||q.includes("valaichenai")){
-    return {
-      text: "📩 Contact Shakeeb: Email mgmshakeeb2005@gmail.com, WhatsApp +94 72 695 8015, GitHub github.com/mskb2005, LinkedIn linkedin.com/in/muhammad-shakeeb-41a12b44b. Based around Valaichenai & Batticaloa; open to remote or hybrid work in Batticaloa or Colombo.",
-      chips: [["🚀 Projects","projects"],["🎓 Education","education"],["🛠️ Skills","skills"]]
-    };
-  }
-  if(q.includes("who")||q.includes("about")||q.includes("name")||q.includes("where")||q.includes("live")||q.includes("from")){
-    return {
-      text: "👋 Muhammad Shakeeb is a BSc Computer Science student at OUSL from Valaichenai, Batticaloa, also connected with Maradana, Colombo, building web and programming projects.",
-      chips: [["🎓 Education","education"],["🛠️ Skills","skills"],["🚀 Projects","projects"]]
-    };
-  }
-  return {
-    text: "I only answer questions about Shakeeb. Ask about his Education, Skills, Projects, Internship availability, or Contact details.",
-    chips: [["🎓 Education","education"],["🛠️ Skills","skills"],["🚀 Projects","projects"],["📩 Contact","contact"]]
-  };
+function openHome() {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("home").classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function presetQ(t){ document.getElementById("osInput").value = t; runAI(); }
-
-function runAI(){
-  const inp = document.getElementById("osInput");
-  const q = inp.value.trim();
-  if(!q) return;
-  const chat = document.getElementById("osChat");
-  const fBox = document.getElementById("osFollow");
-
-  const me = document.createElement("div");
-  me.className = "m m-me";
-  me.textContent = q;
-  chat.appendChild(me);
-  inp.value = "";
-
-  const ans = replyAI(q);
-  const bot = document.createElement("div");
-  bot.className = "m m-ai";
-  bot.textContent = "🤖 ";
-  chat.appendChild(bot);
-
-  const words = ans.text.split(" ");
-  let i = 0;
-  const timer = setInterval(() => {
-    bot.textContent += (i === 0 ? "" : " ") + words[i++];
-    chat.scrollTop = chat.scrollHeight;
-    if(i >= words.length){
-      clearInterval(timer);
-      fBox.innerHTML = "";
-      ans.chips.forEach(([label, query]) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.textContent = label;
-        b.onclick = () => presetQ(query);
-        fBox.appendChild(b);
-      });
-    }
-  }, 24);
+function openScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  const target = document.getElementById(id);
+  if (target) target.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-const focusModes = [
-  { label: "Deep Focus", text: "Working through core concepts and logic problems without distractions." },
-  { label: "Build & Debug", text: "Testing ideas, tracing bugs carefully, and refining interfaces." },
-  { label: "Remote / Hybrid Ready", text: "Available for remote internships as well as hybrid roles in Batticaloa or Colombo." }
-];
-
-const logicChallenges = [
-  {
-    q: "What prints in C? int x = 5; printf(\"%d\", x++ + 2);",
-    a: "Prints 7 — postfix x++ uses 5 in the expression (5 + 2 = 7), then increments x to 6 afterward."
-  },
-  {
-    q: "Logic check: If A is true and B is false, what is !(A && B) || B?",
-    a: "True — A && B is false, !(false) is true, and true || false evaluates to true."
-  },
-  {
-    q: "Python list length: what is len([1, [2, 3], 4])?",
-    a: "3 — the nested list [2, 3] is one item inside the outer list."
-  },
-  {
-    q: "Loop trace: int sum = 0; for(int i = 0; i < 4; i++) sum += i; Final sum?",
-    a: "6 — i runs for 0, 1, 2, 3, and 0 + 1 + 2 + 3 = 6."
-  }
-];
-
-let manualFocusIdx = null;
-let logicOffset = 0;
-
-function setFocusMode(idx, manual = false){
-  if(manual) manualFocusIdx = idx;
-  const mode = focusModes[idx % focusModes.length];
-  const tag = document.getElementById("focusSlotTag");
-  const desc = document.getElementById("focusDesc");
-  if(tag) tag.textContent = manual ? "• (Manual override)" : "• (Auto 20m)";
-  if(desc) desc.textContent = mode.label + ": " + mode.text;
+function showGraph(name, btn) {
+  ["weekly", "stages", "focus"].forEach(k => {
+    document.getElementById("graph-" + k).style.display = k === name ? "block" : "none";
+  });
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
 }
 
-function renderLogic(slot){
-  const item = logicChallenges[(slot + logicOffset) % logicChallenges.length];
-  const qEl = document.getElementById("logicQ");
-  const aEl = document.getElementById("logicA");
-  if(qEl) qEl.textContent = item.q;
-  if(aEl){
-    aEl.textContent = item.a;
-    aEl.style.display = "none";
-  }
+function renderPuzzle() {
+  document.getElementById("puzzle-q").textContent = puzzles[pIdx].q;
+  const ans = document.getElementById("puzzle-a");
+  ans.textContent = puzzles[pIdx].a;
+  ans.style.display = "none";
 }
 
-function toggleLogicAns(){
-  const aEl = document.getElementById("logicA");
-  if(!aEl) return;
-  aEl.style.display = aEl.style.display === "none" ? "block" : "none";
+function toggleAnswer() {
+  const ans = document.getElementById("puzzle-a");
+  ans.style.display = ans.style.display === "none" ? "block" : "none";
 }
 
-function nextLogicManual(){
-  logicOffset += 1;
-  const slot = Math.floor(Date.now() / (20 * 60 * 1000));
-  renderLogic(slot);
+function nextPuzzle() {
+  pIdx = (pIdx + 1) % puzzles.length;
+  renderPuzzle();
 }
 
-let lastSlot = -1;
-function syncTwentyMinFeed(){
-  const slot = Math.floor(Date.now() / (20 * 60 * 1000));
-  if(slot !== lastSlot){
-    lastSlot = slot;
-    if(manualFocusIdx === null) setFocusMode(slot, false);
-    renderLogic(slot);
+function replyFor(text) {
+  const t = text.toLowerCase();
+  if (t.includes("edu") || t.includes("ousl") || t.includes("cased") || t.includes("school")) {
+    return "Shakeeb is pursuing a BSc in Computer Science (with Chemistry & Physics) at OUSL, completed a Diploma in IT & AI at CASED Institute in 2026, and attended Annoor National School in Valaichenai.";
   }
+  if (t.includes("skill") || t.includes("lang") || t.includes("strong")) {
+    return "His strongest foundation is C, alongside hands-on work in HTML/CSS, Python, Java, JavaScript, and AI fundamentals.";
+  }
+  if (t.includes("proj") || t.includes("globe") || t.includes("repo")) {
+    return "Key builds include an interactive 3D world globe (197 countries & capitals), this multi-screen portfolio, and C/Python/AI practice repositories on GitHub (mskb2005).";
+  }
+  if (t.includes("intern") || t.includes("avail") || t.includes("remote") || t.includes("hybrid")) {
+    return "He is seeking internships—primarily Full Stack & QA, and also open to Quantitative Dev, AI/CS, or Knowledge Management—remote or hybrid in Batticaloa or Colombo.";
+  }
+  if (t.includes("contact") || t.includes("email") || t.includes("whatsapp") || t.includes("link")) {
+    return "Reach him via email at mgmshakeeb2005@gmail.com, WhatsApp (+94 72 695 8015), LinkedIn, or GitHub (mskb2005).";
+  }
+  return "Ask about Shakeeb's OUSL/CASED education, C/Python/HTML/Java skills, 3D globe & GitHub projects, internship availability, or contact info.";
 }
 
-syncTwentyMinFeed();
-setInterval(syncTwentyMinFeed, 30000);
-(function initRealisticSpaceBg() {
-  const canvas = document.getElementById("space-bg");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+function appendMsg(text, who) {
+  const box = document.getElementById("chat-box");
+  const div = document.createElement("div");
+  div.className = "msg " + who;
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
 
-  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const starColors = [
-    "248, 250, 252", // crisp white
-    "186, 230, 253", // blue-white hot star
-    "254, 243, 199", // warm pale gold star
-    "196, 181, 253"  // soft violet tint
-  ];
+function quickAsk(topic) {
+  appendMsg(topic, "me");
+  appendMsg(replyFor(topic), "ai");
+}
 
-  let width = 0;
-  let height = 0;
-  let stars = [];
-  let bursts = [];
-  let shootingStars = [];
+function sendMsg() {
+  const input = document.getElementById("chat-input");
+  const val = input.value.trim();
+  if (!val) return;
+  appendMsg(val, "me");
+  appendMsg(replyFor(val), "ai");
+  input.value = "";
+}
 
-  // Gesture & motion state
-  let camX = 0;
-  let camY = 0;
-  let velX = 0;
-  let velY = 0;
-  let scrollOffset = 0;
-  let tiltX = 0;
-  let tiltY = 0;
-  let isDragging = false;
-  let dragStartX = 0;
-  let dragStartY = 0;
-  let lastMoveX = 0;
-  let lastMoveY = 0;
-  let pointerDownTime = 0;
-  let shootingTimer = 0;
-
-  function createStars() {
-    const baseCount = Math.min(160, Math.max(60, Math.floor((width * height) / 9500)));
-    stars = Array.from({ length: baseCount }, () => {
-      const layer = Math.random(); // 0 = far, 1 = near
-      const depth = layer < 0.6 ? 0.35 : layer < 0.9 ? 0.7 : 1.15;
-      return {
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: (Math.random() * 1.3 + 0.3) * (0.7 + depth * 0.45),
-        depth,
-        driftX: (Math.random() - 0.5) * 0.06 * depth,
-        driftY: (Math.random() * 0.14 + 0.03) * depth,
-        alpha: (Math.random() * 0.55 + 0.2) * Math.min(1, 0.55 + depth * 0.45),
-        twinkle: Math.random() * 0.018 + 0.005,
-        phase: Math.random() * Math.PI * 2,
-        color: starColors[Math.floor(Math.random() * starColors.length)],
-        glow: depth > 0.95 && Math.random() > 0.65
-      };
-    });
-  }
-
-  function spawnBurst(x, y) {
-    for (let i = 0; i < 14; i++) {
-      const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.25;
-      const speed = Math.random() * 2.2 + 0.7;
-      bursts.push({
-        x,
-        y,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        r: Math.random() * 1.7 + 0.6,
-        life: 1,
-        decay: Math.random() * 0.022 + 0.018,
-        color: starColors[i % starColors.length]
-      });
-    }
-  }
-
-  function spawnShootingStar() {
-    const startX = Math.random() * width * 0.85;
-    const startY = Math.random() * height * 0.35;
-    const angle = Math.PI / 5 + (Math.random() - 0.5) * 0.22;
-    const speed = Math.random() * 5.5 + 5.5;
-    shootingStars.push({
-      x: startX,
-      y: startY,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      len: Math.random() * 55 + 45,
-      life: 1,
-      decay: 0.016
-    });
-  }
-function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    createStars();
-  }
-
-  function wrapCoord(val, max, pad) {
-    if (val < -pad) return max + pad;
-    if (val > max + pad) return -pad;
-    return val;
-  }
-
-  function drawFrame() {
-    ctx.clearRect(0, 0, width, height);
-
-    if (!prefersReduced) {
-      // Smooth gesture momentum & damping
-      camX += velX;
-      camY += velY;
-      velX *= 0.93;
-      velY *= 0.93;
-
-      shootingTimer++;
-      if (shootingTimer > 260 && Math.random() < 0.025) {
-        spawnShootingStar();
-        shootingTimer = 0;
-      }
-    }
-
-    const parallaxX = camX + tiltX * 26;
-    const parallaxY = camY - scrollOffset * 0.12 + tiltY * 26;
-
-    // Stars across multiple depth planes
-    for (const s of stars) {
-      if (!prefersReduced) {
-        s.x += s.driftX + velX * 0.12 * s.depth;
-        s.y += s.driftY + velY * 0.12 * s.depth;
-        s.phase += s.twinkle;
-      }
-
-      const drawX = wrapCoord(s.x + parallaxX * s.depth, width, 12);
-      const drawY = wrapCoord(s.y + parallaxY * s.depth, height, 12);
-      const twinkleAlpha = Math.max(0.08, Math.min(0.95, s.alpha + Math.sin(s.phase) * 0.18));
-
-      if (s.glow) {
-        const grad = ctx.createRadialGradient(drawX, drawY, 0, drawX, drawY, s.r * 4.5);
-        grad.addColorStop(0, `rgba(${s.color}, ${(twinkleAlpha * 0.45).toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${s.color}, 0)`);
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(drawX, drawY, s.r * 4.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.beginPath();
-      ctx.arc(drawX, drawY, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${s.color}, ${twinkleAlpha.toFixed(3)})`;
-      ctx.fill();
-    }
-
-    // Tap / press gesture star bursts
-    for (let i = bursts.length - 1; i >= 0; i--) {
-      const b = bursts[i];
-      b.x += b.vx;
-      b.y += b.vy;
-      b.vx *= 0.96;
-      b.vy *= 0.96;
-      b.life -= b.decay;
-
-      if (b.life <= 0) {
-        bursts.splice(i, 1);
-        continue;
-      }
-
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${b.color}, ${(b.life * 0.85).toFixed(3)})`;
-      ctx.fill();
-    }
-
-    // Occasional realistic shooting stars
-    for (let i = shootingStars.length - 1; i >= 0; i--) {
-      const st = shootingStars[i];
-      st.x += st.vx;
-      st.y += st.vy;
-      st.life -= st.decay;
-
-      if (st.life <= 0 || st.x > width + 120 || st.y > height + 120) {
-        shootingStars.splice(i, 1);
-        continue;
-      }
-
-      const tailX = st.x - st.vx * (st.len / 7);
-      const tailY = st.y - st.vy * (st.len / 7);
-      const streak = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
-      streak.addColorStop(0, `rgba(248, 250, 252, ${(st.life * 0.85).toFixed(3)})`);
-      streak.addColorStop(1, "rgba(248, 250, 252, 0)");
-
-      ctx.strokeStyle = streak;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(st.x, st.y);
-      ctx.lineTo(tailX, tailY);
-      ctx.stroke();
-    }
-
-    requestAnimationFrame(drawFrame);
-  }
-
-  // Gesture controls: drag/swipe momentum + tap burst
-  window.addEventListener("pointerdown", (e) => {
-    if (e.target && e.target.closest("input, textarea, select, button, a")) return;
-    isDragging = true;
-    pointerDownTime = performance.now();
-    dragStartX = lastMoveX = e.clientX;
-    dragStartY = lastMoveY = e.clientY;
-  }, { passive: true });
-
-  window.addEventListener("pointermove", (e) => {
-    if (!isDragging) return;
-    const dx = e.clientX - lastMoveX;
-    const dy = e.clientY - lastMoveY;
-    lastMoveX = e.clientX;
-    lastMoveY = e.clientY;
-    velX = dx * 0.65;
-    velY = dy * 0.65;
-  }, { passive: true });
-
-  window.addEventListener("pointerup", (e) => {
-    if (!isDragging) return;
-    isDragging = false;
-    const moved = Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY);
-    const elapsed = performance.now() - pointerDownTime;
-    if (moved < 10 && elapsed < 350 && !prefersReduced) {
-      spawnBurst(e.clientX, e.clientY);
-    }
-  }, { passive: true });
-
-  // Scroll depth parallax
-  window.addEventListener("scroll", () => {
-    scrollOffset = window.scrollY || window.pageYOffset || 0;
-  }, { passive: true });
-
-  // Gentle mobile tilt parallax when supported
-  if (window.DeviceOrientationEvent) {
-    window.addEventListener("deviceorientation", (e) => {
-      if (typeof e.gamma === "number" && typeof e.beta === "number") {
-        tiltX = Math.max(-1, Math.min(1, e.gamma / 35));
-        tiltY = Math.max(-1, Math.min(1, (e.beta - 40) / 35));
-      }
-    }, { passive: true });
-  }
-
-  resize();
-  window.addEventListener("resize", resize);
-  drawFrame();
-})(); and 
+updateClock();
+setInterval(updateClock, 1000);
+renderPuzzle();
 </script>
 </body>
 </html>
