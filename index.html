@@ -4,19 +4,53 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#111;color:#fff;font-family:Arial}
-.nav{position:fixed;top:0;left:0;right:0;padding:16px;display:flex;justify-content:space-between;z-index:10}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:#222 url('IMG-20261120-WA0055.jpg') center/cover no-repeat}
-.hero h1{font-size:64px;line-height:.9;text-transform:uppercase;text-shadow:0 2px 20px #000}
+#loader{position:fixed;inset:0;background:#111;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:99}
+#loader.hide{display:none}
+#ms{font-size:90px;font-weight:900}
+#lname{font-size:24px;font-weight:900;letter-spacing:2px}
+.nav{position:fixed;top:0;left:0;right:0;padding:14px 16px;display:flex;justify-content:space-between;z-index:20}
+.nav button{background:#fff;border:none;padding:10px 18px;border-radius:999px;font-weight:800}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:#222 url('IMG-20261120-WA0055.jpg') center/cover no-repeat}
+.hero h1{font-size:62px;line-height:.9;text-transform:uppercase;text-shadow:0 2px 20px #000}
 .hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px #fff}
-.box{padding:70px 20px;border-top:1px solid #333}
-.box h2{font-size:36px;margin-bottom:10px}
+.box{padding:64px 20px;border-top:1px solid #333}
+.box h2{font-size:36px;margin-bottom:12px}
 .box p{color:#aaa;line-height:1.6}
-.item{padding:18px 0;border-bottom:1px solid #333;font-size:20px}
+.card{border:1px solid #333;border-radius:14px;overflow:hidden;margin-top:16px;background:#1a1a1a}
+.card img{width:100%;height:180px;object-fit:cover;display:block}
+.card div{padding:16px}
+.card h3{font-size:22px}
+.card p{font-size:14px;margin-top:6px}
+input{width:100%;padding:13px;border-radius:999px;border:1px solid #555;background:transparent;color:#fff;margin-top:12px}
+.item{padding:14px 0;border-bottom:1px solid #333}
+.btn{display:inline-block;background:#fff;color:#000;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:800;margin:6px 4px 0 0}
+#menu{position:fixed;inset:0;background:#111;z-index:50;display:none;flex-direction:column;padding:20px}
+#menu a{color:#fff;font-size:38px;text-decoration:none;margin-top:18px}
 </style></head>
 <body>
-<div class="nav"><b>MS - Muhammad Shakeeb</b><b>Menu +</b></div>
-<div class="hero"><p>Computer Science - Open to Internships<br>Valaichenai, Sri Lanka</p><h1>Muhammad<span>Shakeeb</span></h1><p style="margin-top:14px">SCROLL DOWN - DRAG UP ↓</p></div>
-<div class="box"><h2>01 - Work</h2><div class="item">3D World Globe - 197 countries</div><div class="item">Portfolio AI - Offline AI</div><div class="item">C & Python Practice</div></div>
-<div class="box"><h2>02 - About</h2><p>I'm Muhammad Shakeeb - CS at OUSL, Diploma IT & AI. From Valaichenai. I build practical software.</p></div>
-<div class="box" style="text-align:center"><h2>Let's Work Together</h2><p>Email - WhatsApp - LinkedIn - GitHub<br><br>© 2026 Muhammad Shakeeb</p></div>
-</body></html>
+<div id="loader"><div id="ms">MS</div><div id="lname">MUHAMMAD SHAKEEB</div><p style="color:#999;margin-top:10px">LOADING...</p></div>
+<div class="nav"><b>MS - Muhammad Shakeeb</b><button onclick="document.getElementById('menu').style.display='flex'">Menu +</button></div>
+<div id="menu"><button onclick="document.getElementById('menu').style.display='none'" style="align-self:flex-end;padding:12px 20px;border-radius:999px;border:none;font-weight:800">Close X</button><a href="#work" onclick="document.getElementById('menu').style.display='none'">Work</a><a href="#globe" onclick="document.getElementById('menu').style.display='none'">Globe</a><a href="#about" onclick="document.getElementById('menu').style.display='none'">About</a><a href="#contact" onclick="document.getElementById('menu').style.display='none'">Contact</a></div>
+
+<div class="hero"><p>Computer Science - Open to Internships<br>Valaichenai, Sri Lanka</p><h1>Muhammad<span>Shakeeb</span></h1><p style="margin-top:12px">SCROLL DOWN ↓</p></div>
+
+<div class="box" id="work"><h2>01 - Work</h2><p>Selected projects with their own image.</p>
+<div class="card"><img src="IMG-20261120-WA0055.jpg"><div><h3>3D World Globe</h3><p>197 countries & capitals. Search, explore, learn.</p></div></div>
+<div class="card"><img src="IMG-20261120-WA0055.jpg"><div><h3>Portfolio AI</h3><p>Offline AI that answers about me, my skills & education.</p></div></div>
+<div class="card"><img src="IMG-20261120-WA0055.jpg"><div><h3>C & Python Practice</h3><p>Daily coding, problem solving, clean code.</p></div></div>
+</div>
+
+<div class="box" id="globe"><h2>Globe</h2><p id="gc">Sri Lanka - Colombo</p><input placeholder="Search - Japan, France..." oninput="render(this.value)"><div id="gl"></div></div>
+
+<div class="box" id="about"><h2>02 - About</h2><img src="IMG-20261120-WA0055.jpg" style="width:100%;border-radius:14px;margin:12px 0"><p>I'm Muhammad Shakeeb - CS at OUSL, Diploma IT & AI. From Valaichenai. I build practical software that works on real phones, not just on paper.</p></div>
+
+<div class="box"><h2>Portfolio AI</h2><p>Ask about me.</p><input id="aiIn" placeholder="Type globe / skills / education..." onkeydown="if(event.key==='Enter')sendAI()"><p id="aiOut" style="color:#fff;margin-top:12px"></p></div>
+
+<div class="box" id="contact" style="text-align:center"><h2>Let's Work Together</h2><p>Open to internships & freelance.</p><br><a class="btn" href="mailto:mskb2005@gmail.com">Email</a><a class="btn" href="https://wa.me/94700000000">WhatsApp</a><a class="btn" href="https://linkedin.com/in/mskb2005">LinkedIn</a><a class="btn" href="https://github.com/mskb2005">GitHub</a><p style="margin-top:20px">© 2026 Muhammad Shakeeb</p></div>
+
+<script>
+setTimeout(function(){document.getElementById('loader').classList.add('hide')},2200);
+var C=[["Sri Lanka","Colombo"],["India","New Delhi"],["Japan","Tokyo"],["France","Paris"],["UK","London"],["USA","Washington"],["Canada","Ottawa"],["China","Beijing"],["Germany","Berlin"],["Australia","Canberra"]];
+function render(f){f=f||"";document.getElementById('gl').innerHTML=C.filter(function(x){return x[0].toLowerCase().indexOf(f.toLowerCase())>-1}).map(function(x){return '<div class="item" onclick="document.getElementById(\'gc\').textContent=\''+x[0]+' - '+x[1]+'\'">'+x[0]+' - '+x[1]+'</div>'}).join('')} render('');
+function sendAI(){var v=document.getElementById('aiIn').value.toLowerCase();var a="Try: globe, skills, education";if(v.indexOf('globe')>-1)a="My Globe: 197 countries & capitals.";if(v.indexOf('skill')>-1)a="HTML/CSS/JS 88%, Python 78%, C 74%.";if(v.indexOf('educat')>-1||v.indexOf('ousl')>-1)a="CS at OUSL + Diploma IT & AI.";document.getElementById('aiOut').textContent=a}
+</script></body></html>
