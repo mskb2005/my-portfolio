@@ -1,94 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muhammad Shakeeb</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{background:#111214;color:#fff;font-family:Inter,Arial,sans-serif;overflow-x:hidden}
-  /* LOADER - will auto disappear even if JS fails */
-  #loader{position:fixed;inset:0;z-index:200;background:#111214;display:flex;align-items:center;justify-content:center;flex-direction:column;animation:hideLoader 0s ease 2.8s forwards}
-  @keyframes hideLoader{to{opacity:0;visibility:hidden;pointer-events:none}}
-  #msBig{font-size:110px;font-weight:800;line-height:1;transition:all .8s}
-  #fullName{font-size:clamp(26px,6vw,42px);font-weight:800;opacity:0;transform:translateY(20px);transition:all .8s;margin-top:10px;text-align:center}
-  #fullName span{display:block;font-size:12px;letter-spacing:.2em;color:#999;font-weight:400;margin-top:10px}
-  #loader.expand #msBig{font-size:26px;letter-spacing:.4em;color:#999}
-  #loader.expand #fullName{opacity:1;transform:translateY(0)}
-  .loader-count{position:absolute;bottom:28px;right:32px;color:#999}
-
-  .nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px}
-  .nav-logo{background:none;border:none;color:#fff;font-weight:800;text-align:left;cursor:pointer}
-  .nav-logo small{display:block;color:#ccc;font-weight:400;font-size:11px}
-  .nav-menu-btn{background:#fff;color:#000;border:none;padding:10px 20px;border-radius:999px;font-weight:800;cursor:pointer}
-  #menuOverlay{position:fixed;inset:0;z-index:150;background:#111214;padding:28px;display:none;flex-direction:column;justify-content:space-between}
-  #menuOverlay.open{display:flex}
-  .menu-close{background:#fff;color:#000;border:none;width:52px;height:52px;border-radius:50%;font-size:18px;cursor:pointer}
-  .menu-grid{display:grid;gap:6px}
-  .menu-grid a{color:#fff;text-decoration:none;font-size:36px;font-weight:700}
-
-  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(160deg,#1a1b22,#111214 60%,#000)}
-  .hero-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:200px;font-weight:800;color:rgba(255,255,255,.08)}
-  .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .hero-inner{position:relative;z-index:2;width:100%;padding:0 18px 20px}
-  .hero-name{font-size:clamp(50px,13vw,190px);font-weight:800;line-height:.92;text-transform:uppercase}
-  .hero-name .outline{color:transparent;-webkit-text-stroke:1.5px #fff;display:block}
-  .hero-bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);font-size:12px;color:#ccc}
-  .hero-bottom a{color:#fff;text-decoration:none}
-  .sec{padding:90px 18px 30px}
-  .sec h2{font-size:clamp(34px,6vw,60px);font-weight:800;line-height:1}
-  .sec h2 i{font-style:normal;display:block;font-size:12px;letter-spacing:.1em;color:#999;font-weight:400;margin-bottom:8px}
-  .sec p{color:#999;line-height:1.6;margin-top:10px;max-width:600px}
-  .list{border-top:1px solid rgba(255,255,255,.15);margin-top:24px}
-  .row{display:flex;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.15);text-decoration:none;color:#fff}
-  .row b{font-size:22px}
-  .row p{font-size:14px}
-  .row span{color:#999}
-  .box{border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:18px;margin-top:18px}
-  .box input{width:100%;padding:13px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;outline:none;margin-top:12px}
-  .box button{width:100%;text-align:left;background:none;border:none;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;padding:11px 6px;cursor:pointer;display:flex;justify-content:space-between}
-  .contact{text-align:center;padding:90px 18px 40px}
-  .contact h2{font-size:clamp(50px,12vw,120px);font-weight:800;text-transform:uppercase;line-height:.92}
-  .contact h2 span{color:transparent;-webkit-text-stroke:1.5px #fff;display:block}
-  .footer{padding:20px 18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,.15);font-size:12px;color:#999}
-</style>
-</head>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111;color:#fff;font-family:Arial}
+#loader{position:fixed;inset:0;background:#111;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:99;animation:hide 0s 2.5s forwards}
+@keyframes hide{to{opacity:0;visibility:hidden}}
+#ms{font-size:100px;font-weight:900}
+#name{font-size:28px;font-weight:900;opacity:0;transition:.8s}
+#loader.go #ms{font-size:24px;color:#999}
+#loader.go #name{opacity:1}
+.nav{position:fixed;top:0;left:0;right:0;padding:16px;display:flex;justify-content:space-between;z-index:10}
+.nav button{background:#fff;border:none;padding:10px 18px;border-radius:999px;font-weight:800}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:linear-gradient(#222,#111)}
+.hero h1{font-size:64px;line-height:.9;text-transform:uppercase}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px #fff}
+.box{padding:70px 20px;border-top:1px solid #333}
+.box h2{font-size:36px;margin-bottom:10px}
+.box p{color:#aaa;line-height:1.6}
+.item{padding:18px 0;border-bottom:1px solid #333;font-size:20px}
+input{width:100%;padding:13px;border-radius:999px;border:1px solid #555;background:transparent;color:#fff;margin-top:12px}
+</style></head>
 <body>
+<div id="loader"><div id="ms">MS</div><div id="name">MUHAMMAD SHAKEEB</div><p style="color:#999;margin-top:10px">LOADING...</p></div>
+<div class="nav"><b>MS - Muhammad Shakeeb</b><button onclick="document.getElementById('menu').style.display='flex'">Menu +</button></div>
+<div id="menu" style="display:none;position:fixed;inset:0;background:#111;z-index:50;flex-direction:column;padding:20px"><button onclick="document.getElementById('menu').style.display='none'" style="align-self:flex-end;padding:12px 20px;border-radius:999px;border:none">Close X</button><a href="#work" onclick="document.getElementById('menu').style.display='none'" style="color:#fff;font-size:36px;text-decoration:none;margin-top:30px">Work</a><a href="#globe" onclick="document.getElementById('menu').style.display='none'" style="color:#fff;font-size:36px;text-decoration:none">Globe</a><a href="#about" onclick="document.getElementById('menu').style.display='none'" style="color:#fff;font-size:36px;text-decoration:none">About</a><a href="#contact" onclick="document.getElementById('menu').style.display='none'" style="color:#fff;font-size:36px;text-decoration:none">Contact</a></div>
 
-<div id="loader"><div id="msBig">MS</div><div id="fullName">MUHAMMAD SHAKEEB<span>COMPUTER SCIENCE • VALAICHENAI</span></div><div class="loader-count" id="loaderNum">0%</div></div>
+<div class="hero"><p>Computer Science - Open to Internships<br>Valaichenai, Sri Lanka</p><h1>Muhammad<span>Shakeeb</span></h1><p style="margin-top:14px;color:#aaa">SCROLL DOWN - DRAG UP ↓↓↓</p></div>
 
-<header class="nav"><button class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">MS<small>Muhammad Shakeeb</small></button><button class="nav-menu-btn" onclick="document.getElementById('menuOverlay').classList.add('open')">Menu +</button></header>
+<div class="box" id="work" style="background:#ff3b30"><h2>TEST - IF YOU SEE RED, SCROLL WORKS</h2><p>If you see this red box, your site is scrolling. The old file was too big and got cut.</p></div>
 
-<div id="menuOverlay"><div style="display:flex;justify-content:space-between"><b>MS — MUHAMMAD SHAKEEB</b><button class="menu-close" onclick="document.getElementById('menuOverlay').classList.remove('open')">✕</button></div><nav class="menu-grid"><a href="#work" onclick="document.getElementById('menuOverlay').classList.remove('open')">Work</a><a href="#globe" onclick="document.getElementById('menuOverlay').classList.remove('open')">Globe</a><a href="#about" onclick="document.getElementById('menuOverlay').classList.remove('open')">About</a><a href="#skills" onclick="document.getElementById('menuOverlay').classList.remove('open')">Skills</a><a href="#ai" onclick="document.getElementById('menuOverlay').classList.remove('open')">Portfolio AI</a><a href="#contact" onclick="document.getElementById('menuOverlay').classList.remove('open')">Contact</a></nav><p style="color:#999">GitHub • LinkedIn • WhatsApp • Email</p></div>
+<div class="box" id="work2"><h2>01 - Work</h2><div class="item">3D World Globe - 197 countries</div><div class="item">Portfolio AI - Offline AI</div><div class="item">C & Python Practice</div></div>
 
-<section class="hero"><div class="hero-fallback">MS</div><img class="hero-photo" src="hero.jpg" onerror="this.style.display='none'"><div class="hero-inner"><p>↘ Computer Science — Open to Internships • Valaichenai, Sri Lanka</p><h1 class="hero-name">Muhammad<span class="outline">Shakeeb</span></h1><div class="hero-bottom"><span>© 2026 — MUHAMMAD SHAKEEB</span><a href="#work">SCROLL DOWN ↓</a><span>OUSL • IT &amp; AI</span></div></div></section>
+<div class="box" id="globe"><h2>Globe</h2><p id="gc">Sri Lanka - Colombo</p><input placeholder="Search - Japan, France..." oninput="filterGlobe(this.value)"><div id="gl"></div></div>
 
-<section class="sec" id="work"><h2><i>01 — Work</i>Recent Projects</h2><p>Globe first — my biggest project.</p><div class="list"><a class="row" href="#globe"><div><b>3D World Globe</b><p>197 countries &amp; capitals</p></div><span>↗</span></a><a class="row" href="#ai"><div><b>Portfolio AI</b><p>Offline AI about me</p></div><span>↗</span></a><a class="row" href="#contact"><div><b>Contact Me</b><p>Open to internships</p></div><span>↗</span></a></div></section>
+<div class="box" id="about"><h2>02 - About</h2><p>I'm Muhammad Shakeeb - CS at OUSL, Diploma IT & AI. From Valaichenai. I build practical software.</p></div>
 
-<section class="sec" id="globe"><h2><i>Featured</i>World Globe</h2><p>Search a country, see its capital.</p><div class="box"><h3 id="globeCountry">Sri Lanka — Colombo</h3><input placeholder="Search — Japan, France, India..." oninput="filterGlobe(this.value)"><div id="globeList"></div></div></section>
+<div class="box" id="ai"><h2>Portfolio AI</h2><p>Ask about me.</p><input id="aiIn" placeholder="Type globe / skills..." onkeydown="if(event.key==='Enter')sendAI()"><p id="aiOut" style="color:#fff;margin-top:12px"></p></div>
 
-<section class="sec" id="about"><h2><i>02 — About</i>I build practical software.</h2><p>I'm Muhammad Shakeeb — CS undergraduate at Open University of Sri Lanka, Diploma in IT &amp; AI. From Valaichenai. I build Globe, Portfolio AI, C &amp; Python tools.</p></section>
-
-<section class="sec" id="skills"><h2><i>03 — Skills</i>What I can do</h2><p>HTML/CSS/JS 88% • Python 78% • C 74% • Git 82%</p></section>
-
-<section class="sec" id="ai"><h2><i>04 — Portfolio AI</i>Ask about me.</h2><p>Offline AI. Try: Globe, Skills, Education.</p><div class="box"><div id="aiThread"><p>Hi, I'm MS AI. Ask me about Muhammad Shakeeb.</p></div><input id="aiInput" placeholder="Ask about me..." onkeydown="if(event.key==='Enter')sendAI()"></div></section>
-
-<section class="contact" id="contact"><p>05 — CONTACT • OPEN TO INTERNSHIPS</p><h2>Let's work<span>together</span></h2><p style="margin:20px auto">Email • WhatsApp • LinkedIn • GitHub</p></section>
-<footer class="footer"><span>© 2026 Muhammad Shakeeb</span><span>Valaichenai, Sri Lanka</span></footer>
+<div class="box" id="contact" style="text-align:center"><h2>Let's Work Together</h2><p>Email - WhatsApp - LinkedIn - GitHub<br><br>© 2026 Muhammad Shakeeb</p></div>
 
 <script>
-  // MS -> MUHAMMAD SHAKEEB
-  var loader = document.getElementById('loader');
-  setTimeout(function(){ loader.classList.add('expand'); }, 700);
-  // Force hide loader after 2.8s no matter what - so scroll NEVER gets stuck
-  setTimeout(function(){ loader.style.display='none'; document.body.style.overflow=''; }, 2800);
-  var pct=0; var t=setInterval(function(){ pct=Math.min(100,pct+15); document.getElementById('loaderNum').textContent=pct+'%'; if(pct>=100) clearInterval(t); },150);
-
-  var COUNTRIES=[{c:"Sri Lanka",cap:"Colombo"},{c:"India",cap:"New Delhi"},{c:"Japan",cap:"Tokyo"},{c:"France",cap:"Paris"},{c:"United Kingdom",cap:"London"},{c:"United States",cap:"Washington, D.C."},{c:"Canada",cap:"Ottawa"},{c:"Australia",cap:"Canberra"},{c:"Germany",cap:"Berlin"},{c:"Italy",cap:"Rome"}];
-  function renderGlobe(f){ f=f||""; var list=document.getElementById('globeList'); var items=COUNTRIES.filter(function(x){return x.c.toLowerCase().indexOf(f.toLowerCase())>-1}); list.innerHTML=items.map(function(x){return '<button onclick="document.getElementById(\'globeCountry\').textContent=\''+x.c+' — '+x.cap+'\'"><b>'+x.c+'</b><span>'+x.cap+'</span></button>'}).join(''); }
-  function filterGlobe(v){ renderGlobe(v); } renderGlobe('');
-  function sendAI(){ var inp=document.getElementById('aiInput'); var v=inp.value.trim(); if(!v) return; var th=document.getElementById('aiThread'); th.innerHTML+='<p><b>You:</b> '+v+'</p>'; var q=v.toLowerCase(); var ans="Try: Globe, Skills, Education, Contact."; if(q.indexOf('globe')>-1) ans="My Globe: 197 countries & capitals, search + explore."; if(q.indexOf('skill')>-1) ans="Skills: HTML/CSS/JS 88%, Python 78%, C 74%, Git 82%."; if(q.indexOf('educat')>-1||q.indexOf('study')>-1||q.indexOf('ousl')>-1) ans="CS at OUSL + Diploma IT & AI. Open to internships."; th.innerHTML+='<p><b>MS AI:</b> '+ans+'</p>'; inp.value=''; }
-</script>
-</body>
-</html>
+setTimeout(function(){document.getElementById('loader').classList.add('go')},700);
+setTimeout(function(){document.getElementById('loader').style.display='none'},2600);
+var C=[["Sri Lanka","Colombo"],["India","New Delhi"],["Japan","Tokyo"],["France","Paris"],["UK","London"],["USA","Washington"],["Canada","Ottawa"]];
+function render(f){f=f||"";document.getElementById('gl').innerHTML=C.filter(function(x){return x[0].toLowerCase().indexOf(f.toLowerCase())>-1}).map(function(x){return '<div class="item" onclick="document.getElementById(\'gc\').textContent=\''+x[0]+' - '+x[1]+'\'">'+x[0]+' - '+x[1]+'</div>'}).join('')}
+function filterGlobe(v){render(v)} render('');
+function sendAI(){var v=document.getElementById('aiIn').value.toLowerCase();var a="Try: globe, skills, education";if(v.indexOf('globe')>-1)a="My Globe: 197 countries & capitals.";if(v.indexOf('skill')>-1)a="HTML/CSS/JS 88%, Python 78%, C 74%.";if(v.indexOf('educat')>-1||v.indexOf('ousl')>-1)a="CS at OUSL + Diploma IT & AI.";document.getElementById('aiOut').textContent=a;document.getElementById('aiIn').value=''}
+</script></body></html>
